@@ -23,3 +23,9 @@ Playwright inspected live reference Home, Works, About and Spotify routes at 390
 Run `node scripts/check-shared-chrome.mjs`, `node scripts/check-footer-navigation.mjs` and `node scripts/check-works-stack.mjs` after building; set `CHROMIUM_PATH` if required or `MOTION_TARGET` to inspect a deployment.
 
 Native Safari toolbar tint and physical-device scroll smoothness require device verification. Case studies retain their original text overviews pending genuine screenshots.
+
+## Automatic scroll-prompt loop
+
+Observed the live reference without pointer interaction for 13 seconds. Its two phrases alternate approximately every three seconds, rolling vertically for about 0.6 seconds with an eased finish, then holding still. The implementation uses a six-second CSS loop with the same cadence and direction changes; hover behavior for other links is preserved.
+
+Production build passes. Playwright observed two complete cycles without hovering at 390 × 844 and 1440 × 960, confirming Please scroll → Discover more → Please scroll repeats indefinitely. Timed filmstrip captures cover both settled labels and both transitions. Reduced motion keeps the first label static, the accessible name remains stable, clicking reaches the original anchor, and no browser errors occur. Evidence is under ignored `.impeccable/review/scroll-label`.
