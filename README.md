@@ -52,3 +52,5 @@ Settings are stored at `swiss/section-colours.json` in the private `swiss-colour
 `npm run dev` uses ignored `.swiss-theme.local.json` locally. For a local production server, use `SWISS_THEME_LOCAL=1 npm start`; deployments use Blob. The editor reports a save error if shared storage is unavailable.
 
 After building, run `CHROMIUM_PATH=/path/to/chromium node scripts/check-colour-editor.mjs`. It tests two-browser persistence, server-rendered colours, black-panel restrictions, validation, conflicting saves, cancel/reset, keyboard dismissal and narrow/desktop layouts, then restores the original palette. Use `MOTION_TARGET` to verify the deployed store.
+
+Installed Home Screen layouts use the measured usable viewport and bottom safe area to keep the hero scroll prompt visible. Standard browser sizing and motion calibration are unchanged. `node scripts/check-installed-prompt.mjs` verifies the two phrases as rendered pixels in simulated installed-iPhone viewports; set `BROWSER_ENGINE=webkit` to use WebKit.

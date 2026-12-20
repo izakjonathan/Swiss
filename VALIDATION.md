@@ -37,3 +37,11 @@ The production build and TypeScript pass with server-rendered theme CSS and stat
 The editor suite passes 28 checks: real shared-storage API writes, live preview, a second browser receiving colours before JavaScript, section sharing, untouched black/image cards and footer surfaces, stale-write rejection, invalid/extra-section validation, same-origin writes, cancel/reset/Escape behaviour, 320px layout and desktop layout, with no browser errors. Original colours are restored after testing. Manual visual review covers the single long card at 320px, 390px and desktop sizes.
 
 The 27 header/footer geometry checks pass with the Editor button retaining the compact footer layout. The Home/Works movement comparison remains available with palette-independent colour assertions, so custom palettes do not falsely fail motion checks.
+
+## Home Screen prompt visibility
+
+The reported screenshot was reproduced in WebKit with simulated installed-iPhone metrics: the old full-screen stage puts the prompt below the usable area, leaving only its divider visible. The installed-mode stage now fits the available viewport above the bottom safe area; the prompt and bottom rounded corners stay visible.
+
+The production build passes. Chromium and WebKit 27.2 each verify three phone sizes and twelve painted label states, checking actual text pixels for both phrases over repeated cycles. The checks cover viewport correction, fixed stage height during scrolling, no stage collapse while the editor keyboard is open, correct anchor offsets and unchanged normal-browser height. Six browser/motion-continuity checks and eight synchronized Home/Works movement comparisons pass. Evidence is under ignored `.impeccable/review/installed-prompt`.
+
+Run `node scripts/check-installed-prompt.mjs`, or set `BROWSER_ENGINE=webkit` to repeat in WebKit. The installed viewport and safe-area conditions are simulated; these checks do not replace testing the saved icon on a physical iPhone.

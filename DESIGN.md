@@ -29,3 +29,9 @@ The hero scroll prompt automatically alternates its two labels on a six-second c
 A compact Editor button replaces the duplicated Works footer link, keeping the reference’s two-row, three-column footer geometry. The editor opens as one white 36px rounded, vertically scrolling dialog with section dividers, native colour pickers, hex fields, flat preview strips and a sticky save row. It has no tabs or nested cards. Closing or Escape restores the saved colours.
 
 Only original white panels receive `data-color-section`. Home controls its introduction; About and Services share their palettes with their landing tiles. Works controls its introduction and all project tiles. Each case study controls its white hero and four editorial panels. Explicit section selectors override only those panels; black stories, portrait/artwork panels, page backgrounds and footer themes do not reference the editable variables.
+
+## Home Screen viewport and prompt
+
+Normal browser stages retain the reference’s stable `100vh`. In installed mode (display-mode standalone or iOS navigator.standalone), a shared scene-height variable uses the smaller of the small viewport and measured usable viewport, with bottom safe-area space reserved. Heroes, stacked cards, story tracks/anchors and contact stages share this value so the scroll geometry stays consistent. The footer progress calculation uses the visible viewport rather than the shorter safe stage.
+
+Installed viewport measurements ignore the editor/keyboard and pinch zoom. The scroll prompt has an explicit 14px clipping line and isolated animated glyphs to keep both phrases painted in WebKit. Its cadence and easing remain unchanged. Black page and browser-edge surfaces remain fixed.

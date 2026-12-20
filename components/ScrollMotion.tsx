@@ -7,7 +7,21 @@ type Effect=ScrollSpring&{element:HTMLElement;start:number;height:number;respons
 export default function ScrollMotion(){
  const pathname=usePathname();
  useEffect(()=>{
-  const root=document.documentElement,preference=matchMedia('(prefers-reduced-motion: reduce)');
+  const root=document.documentElement,preference=matchMedia('(prefers-reduced-motion: reduce)'),displayMode=matchMedia('(display-mode: standalone)');
+  const installed=()=>displayMode.matches||!!(navigator as Navigator&{standalone?:boolean}).standalone;
+  let installedHeight=parseFloat(root.style.getPropertyValue('--installed-viewport-height'))||0,installedWidth=innerWidth;
+  function syncInstalledViewport(){
+   const standalone=installed();root.dataset.displayMode=standalone?'standalone':'browser';
+   if(!standalone){root.style.removeProperty('--installed-viewport-height');root.style.removeProperty('--installed-safe-bottom');return;}
+   const viewport=window.visualViewport;
+   // The editor keyboard and pinch zoom must not resize the scroll stages.
+   if(document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,[contenteditable=true]')||Math.abs((viewport?.scale??1)-1)>.01)return;
+   const height=Math.floor(Math.min(innerHeight,viewport?.height??innerHeight));
+   if(height<=0||(installedHeight&&innerWidth===installedWidth&&height<installedHeight*.7))return;
+   if(height!==installedHeight||innerWidth!==installedWidth){installedHeight=height;installedWidth=innerWidth;root.style.setProperty('--installed-viewport-height',`${height}px`);}
+   const bottom=getComputedStyle(root).getPropertyValue('--safe-bottom').trim()||'0px';
+   if(root.style.getPropertyValue('--installed-safe-bottom')!==bottom)root.style.setProperty('--installed-safe-bottom',bottom);
+  }
   const groups=Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
   const lines=Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-line]'));
   const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('video'));
@@ -50,6 +64,7 @@ export default function ScrollMotion(){
   }
   const top=(el:HTMLElement)=>el.getBoundingClientRect().top+scrollY;
   function measure(){
+   syncInstalledViewport();
    // Short landscape viewports use the existing reading flow so pinned cards cannot hide copy.
    enabled=(root.dataset.motion?root.dataset.motion==='playing':!preference.matches)&&!matchMedia('(max-height:500px) and (orientation:landscape)').matches;
    root.dataset.scrollMotion=enabled?'enabled':'disabled';
@@ -71,16 +86,17 @@ export default function ScrollMotion(){
    if(story){const h=document.querySelector<HTMLElement>('.hero-scene')?.offsetHeight||innerHeight;const about=story.classList.contains('about-story');add(story,about?studioStart-h*.5+79:(gallery?top(gallery):2*h)-h-1,h,'fade',about?aboutResponse:storyResponse);}
    effects=next;
    // Match the CSS scene viewport; collapsing browser chrome must not change progress mid-gesture.
-   const viewport=document.querySelector<HTMLElement>('.stack-scene,.hero-scene')?.offsetHeight||innerHeight;
+   const viewport=installed()?(installedHeight||innerHeight):(document.querySelector<HTMLElement>('.stack-scene,.hero-scene')?.offsetHeight||innerHeight);
    maximum=Math.max(1,document.documentElement.scrollHeight-viewport);
    contact??={position:enabled?clamp((maximum-scrollY)/maximum):0,velocity:0};mediaState.clear();syncVideos();schedule();
   }
-  function onScroll(){schedule();syncVideos();}function onVisibility(){syncVideos();if(document.hidden){cancelAnimationFrame(frame);frame=0;lastTime=0;}else schedule();}
+  function onVisualResize(){if(installed())measure();}
+  function onScroll(){schedule();syncVideos();}function onVisibility(){syncVideos();if(document.hidden){cancelAnimationFrame(frame);frame=0;lastTime=0;}else{if(installed())measure();schedule();}}
   const observer=new IntersectionObserver(entries=>{entries.forEach(e=>visible.set(e.target as HTMLVideoElement,e.isIntersecting));syncVideos();},{threshold:.01,rootMargin:`${innerHeight}px 0px`});videos.forEach(v=>observer.observe(v));
   const settings=new MutationObserver(measure);settings.observe(root,{attributes:true,attributeFilter:['data-motion']});
   const geometry=new ResizeObserver(measure);const site=document.querySelector('.site');if(site)geometry.observe(site);
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',onVisibility);document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);preference.addEventListener('change',measure);measure();
-  return()=>{cancelAnimationFrame(frame);observer.disconnect();settings.disconnect();geometry.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',measure);document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusin',schedule);document.removeEventListener('focusout',schedule);preference.removeEventListener('change',measure);effects.forEach(e=>{e.element.style.transform='';e.element.style.opacity='';});lines.forEach(e=>e.style.transform='');if(parallax)parallax.style.transform='';delete root.dataset.scrollMotion;};
+  window.visualViewport?.addEventListener('resize',onVisualResize);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',onVisibility);document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);preference.addEventListener('change',measure);measure();
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();settings.disconnect();geometry.disconnect();window.visualViewport?.removeEventListener('resize',onVisualResize);removeEventListener('scroll',onScroll);removeEventListener('resize',measure);document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusin',schedule);document.removeEventListener('focusout',schedule);preference.removeEventListener('change',measure);effects.forEach(e=>{e.element.style.transform='';e.element.style.opacity='';});lines.forEach(e=>e.style.transform='');if(parallax)parallax.style.transform='';delete root.dataset.scrollMotion;};
  },[pathname]);
  return null;
 }
