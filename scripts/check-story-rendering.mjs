@@ -10,7 +10,7 @@ try{
  if(server)for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
  browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),...(process.env.MOTION_TARGET&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  mkdirSync(out,{recursive:true});
- for(const route of ['/about',...['spotify','patagonia','oneill','air-jordan','breitling','tokyo'].map(s=>'/works/'+s)]){
+ for(const route of ['/about',...['bar-os','rummy-500','product-dashboard','employee-app','portfolio'].map(s=>'/works/'+s)]){
   const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:process.env.AUDIT_IGNORE_HTTPS_ERRORS==='1'});
   await page.goto(url+route,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(3300);
   for(const [index,y]of [950,500,950].entries()){

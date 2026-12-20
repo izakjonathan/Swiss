@@ -24,7 +24,7 @@ try{
    // Tap the visible Works card without locator-driven scrollIntoView.
    await page.evaluate(()=>scrollTo({top:700,behavior:'instant'}));await page.waitForTimeout(1000);
    await page.evaluate(()=>{window.__routeFrames=[];let active=true;window.__stopRouteCapture=()=>active=false;function frame(t){if(!active)return;window.__routeFrames.push({t,path:location.pathname,y:scrollY,hero:document.querySelector('h1')?.textContent});requestAnimationFrame(frame)}requestAnimationFrame(frame)});
-   const box=await page.locator('.tile-video').boundingBox();const point={x:width/2,y:Math.min(500,box.y+box.height/2)};
+   const box=await page.locator('.tile-image').boundingBox();const point={x:width/2,y:Math.min(500,box.y+box.height/2)};
    if(width<700)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
    await page.waitForURL('**/works');await page.waitForTimeout(650);
    const frames=await page.evaluate(()=>{window.__stopRouteCapture();return window.__routeFrames});

@@ -1,63 +1,32 @@
-# Swiss Minimal — Next.js
+# Izak Hyllested — Swiss portfolio
 
-Responsive Next.js reconstruction of https://swissminimal.framer.website/.
+Next.js portfolio using the Swiss Minimal visual system and motion, with content and original images migrated from [izakjonathan/webpage](https://github.com/izakjonathan/webpage).
 
-## Run locally
+Live: https://swiss-five-pi.vercel.app/
 
-Requires Node.js 24 LTS (Node 20.9 or later also supported).
+## Development
 
-```sh
-npm ci
-npm run dev
-```
+Node.js 24. Run `npm ci`, then `npm run dev`. Production checks: `npm run typecheck` and `npm run build`.
 
-Open http://localhost:3000.
+## Content and routes
 
-## Production
+- `/`: graphic designer and creative developer introduction; Works, About and Services panels.
+- `/works`: five projects with their original descriptions and development statuses.
+- `/works/bar-os`, `/works/rummy-500`, `/works/product-dashboard`, `/works/employee-app`, `/works/portfolio`: full challenge, approach, solution and outcome case studies.
+- `/about`: bio, Copenhagen location, availability, original portrait and real contact/navigation links.
+- `/services`: visual systems, digital interfaces and creative development.
+- `/projects` and `/projects/:slug`: permanent redirects to the corresponding Works routes.
 
-```sh
-npm run build
-npm start
-```
+Edit text in `lib/content.json`; shared layout in `components/Site.tsx`; personal editorial styling in `components/Portfolio.module.css`; existing visual and motion tokens in `app/globals.css`. Media and fonts are local. Asset origins are listed in `ASSETS.json`; legacy demo media are retained but no longer rendered. No Framer runtime is used.
 
-The GitHub repository is `izakjonathan/Swiss`, connected to the Vercel project `swiss`. Push to `main` for automatic production deployments; other branches receive previews. The project root is the repository root. Node.js 24, `npm ci`, and `npm run build` are configured. No environment variables, database or Framer subscription are needed for the implementation.
+## Deployment
 
-## Pages
+`izakjonathan/Swiss` main is connected to Vercel project `swiss`. Push to main for production. No database or environment variables are needed. The source `webpage` repository remains unchanged. Search indexing is enabled for the personal portfolio. The grey Ih Home Screen icon and black browser tint are preserved.
 
-- `/` — landing page, video work panel, studio panel, template panel, scroll-driven footer
-- `/works` — six projects
-- `/works/spotify`, `/works/patagonia`, `/works/oneill`, `/works/air-jordan`, `/works/breitling`, `/works/tokyo` — project pages
-- `/about` — studio page and contact links
+## Verification
 
-## Editing
+After building, run `node scripts/check-portfolio.mjs`. It starts a temporary production server and checks all nine routes at 320, 390, 430 and 1440px widths, heading clipping, content completeness, images, navigation, redirects, card spring response, footer clearance and reduced motion. Set `CHROMIUM_PATH` if required. `scripts/verify.mjs`, `scripts/check-site-parity.mjs` and `scripts/check-motion.mjs` invoke the same content-aware suite.
 
-- `lib/content.json`: project names, descriptions, gallery images, font and video paths
-- `components/Site.tsx`: shared navigation, panels, headings and footer
-- `app/globals.css`: typography, spacing, responsive layout and motion
-- `app/page.tsx`: home page composition and headings
-- `public/media` and `public/fonts`: local assets
+Additional checks: `node scripts/test-scroll-response.mjs`, `node scripts/check-footer-navigation.mjs`, `node scripts/check-motion-continuity.mjs`, `node scripts/check-browser-edges.mjs` and `node scripts/check-story-rendering.mjs`. These start their own server; set `MOTION_TARGET` to test a remote deployment. Generated evidence is excluded from Git.
 
-All assets load from this project, with no Framer runtime or remote asset dependency. Native Next.js navigation, muted inline video, stacked scroll panels, animated text links, masked entrance reveals, a pinned Works intro, scroll-driven contact typography, mobile layouts, keyboard focus and reduced-motion behavior are included.
-
-This is a demo reconstruction, retaining the reference branding and contact addresses. Replace these before using it as your own portfolio. Search indexing is disabled in `app/layout.tsx` for this demo. Asset origins are listed in `ASSETS.json`; the reference template and its media remain subject to their respective owners' licenses.
-
-## Validation
-
-```sh
-npm run typecheck
-npm run build
-```
-
-With the site running on port 3000 and Playwright's Chromium installed, run `node scripts/verify.mjs` for route, local-asset, keyboard, navigation, reduced motion and responsive overflow checks. Captures are saved under `.impeccable/review`.
-
-To start a temporary production server and run all checks, use `node scripts/check-local.mjs` after building. Set `CHROMIUM_PATH` to an existing Chromium executable if needed.
-
-## Motion inspection
-
-Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-motion.mjs` after building for the 96-assertion parity suite covering all nine mobile routes, reference geometry, responsive layouts, anchors, system reduced-motion preference, video state and reduced motion. The same suite is available directly as `scripts/check-site-parity.mjs`. `scripts/inspect-motion.mjs` captures timed entrance, scroll and hover filmstrips at desktop and mobile sizes; supply `MOTION_TARGET` to inspect another deployment. Captures are development evidence and are excluded from Git.
-
-For continuous motion comparison, run `CHROMIUM_PATH=/path/to/chromium node scripts/audit-scroll-continuous.mjs`. It replays the same native wheel gestures with stops and reversal against the reference and production, records compositor frames and per-frame scale, and encodes timestamped playback. `MOTION_TARGET`, `MOTION_NAME`, `MOTION_DEVICE` and `MOTION_AUDIT_DIR` select a candidate URL and separate evidence folders. Phone is viewport emulation. Capture overhead means these recordings are a movement comparison, not a physical-device FPS benchmark. Run `node scripts/test-scroll-response.mjs` on Node.js 24 to check response continuity and refresh-rate independence.
-
-For rendered-story verification, run `BROWSER_ENGINE=webkit node scripts/check-story-rendering.mjs` after installing Playwright WebKit, or use `CHROMIUM_PATH` with the default Chromium engine. This checks rendered text pixels across all seven story pages through scrolling/reversal; correct DOM values alone do not count as a pass.
-
-Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-motion-continuity.mjs` for video warmup, reference entrance timing, viewport stability, rounded video clipping and reduced-motion checks. Set `BROWSER_ENGINE=webkit` to repeat them in WebKit.
+Historical reference capture scripts retain the original Framer demo routes and are for the archived comparison only. Native iOS browser chrome and perceived physical-device scroll smoothness require device verification.

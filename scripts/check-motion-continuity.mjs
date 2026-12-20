@@ -13,8 +13,7 @@ try{
  browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),...(process.env.MOTION_TARGET&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:process.env.AUDIT_IGNORE_HTTPS_ERRORS==='1'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
- await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&v.readyState>=2&&!v.paused});
- const video=await page.locator('video').boundingBox();assert.ok(video.y>=844);passed('Offscreen upcoming video is warmed before entry');
+ const images=await page.locator('.tile-image img').count();assert.equal(images,1);passed('Personal artwork replaces the demo video');
  const entrance=await page.locator('.scroll-link').evaluate(e=>{const a=e.getAnimations()[0];return{duration:a.effect.getTiming().duration,delay:a.effect.getTiming().delay,keyframes:a.effect.getKeyframes()};});
  assert.equal(entrance.duration,2500);assert.equal(entrance.delay,800);assert.equal(entrance.keyframes[0].opacity,'0.001');passed('Bottom entrance uses reference timing and fade');
  await page.waitForTimeout(3300);await page.evaluate(()=>scrollTo({top:500,behavior:'instant'}));await page.waitForTimeout(1100);
@@ -24,9 +23,9 @@ try{
  await page.evaluate(()=>{window.__heightDescriptor=Object.getOwnPropertyDescriptor(window,'innerHeight');Object.defineProperty(window,'innerHeight',{value:700,configurable:true});dispatchEvent(new Event('resize'));});
  await page.waitForTimeout(900);assert.ok(Math.abs((await scale())-before)<.000001);passed('Browser viewport API changes do not shift card progress');
  await page.evaluate(()=>{if(window.__heightDescriptor)Object.defineProperty(window,'innerHeight',window.__heightDescriptor);else delete window.innerHeight;dispatchEvent(new Event('resize'));});
- await page.evaluate(()=>scrollTo({top:400,behavior:'instant'}));await page.waitForTimeout(900);const panel=await page.locator('.tile-video').boundingBox();mkdirSync(out,{recursive:true});
+ await page.evaluate(()=>scrollTo({top:400,behavior:'instant'}));await page.waitForTimeout(900);const panel=await page.locator('.tile-image').boundingBox();mkdirSync(out,{recursive:true});
  const image=utils.jpegjs.decode(await page.screenshot({path:out+'/rounded-video.jpg',type:'jpeg',quality:90}));const index=(Math.round(panel.y+2)*image.width+Math.round(panel.x+2))*4;
- assert.ok(Math.max(image.data[index],image.data[index+1],image.data[index+2])<40);passed('Native rounded overflow clips the video corner');
- await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(200);assert.equal(await page.locator('html').getAttribute('data-scroll-motion'),'disabled');assert.equal(await page.locator('video').first().evaluate(v=>v.paused),true);passed('Reduced motion stops prewarmed video and transforms');
+ assert.ok(Math.max(image.data[index],image.data[index+1],image.data[index+2])<40);passed('Native rounded overflow clips the artwork corner');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(200);assert.equal(await page.locator('html').getAttribute('data-scroll-motion'),'disabled');passed('Reduced motion stops transforms');
  assert.deepEqual(errors,[]);passed('No browser JavaScript errors');console.log(JSON.stringify({engine,passed:checks.length,checks}));
 }finally{mkdirSync(out,{recursive:true});writeFileSync(out+'/checks.json',JSON.stringify(checks,null,2));await browser?.close();server?.kill();}

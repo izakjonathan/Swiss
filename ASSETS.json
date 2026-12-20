@@ -176,5 +176,15 @@
   {
     "file": "app/icon.png",
     "origin": "Original Home Screen icon artwork generated for this project: Ih in black on a neutral grey background, exported at the platform icon size."
+  },
+  {
+    "file": "public/media/izak-profile.webp",
+    "source": "https://github.com/izakjonathan/webpage/blob/main/public/profile.webp",
+    "origin": "User portfolio photograph; migrated unchanged"
+  },
+  {
+    "file": "public/media/izak-artwork.webp",
+    "source": "https://github.com/izakjonathan/webpage/blob/main/public/hero-graphic.webp",
+    "origin": "User portfolio artwork; migrated unchanged"
   }
 ]

@@ -11,7 +11,7 @@ try{
  browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),...(process.env.MOTION_TARGET&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  mkdirSync(out,{recursive:true});
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:process.env.AUDIT_IGNORE_HTTPS_ERRORS==='1'});
- for(const route of ['/','/works','/about',...['spotify','patagonia','oneill','air-jordan','breitling','tokyo'].map(s=>'/works/'+s)]){
+ for(const route of ['/','/works','/about','/services',...['bar-os','rummy-500','product-dashboard','employee-app','portfolio'].map(s=>'/works/'+s)]){
   await page.goto(url+route,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
   for(const [index,y]of [0,500,999999,0].entries()){
    await page.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await page.waitForTimeout(400);
