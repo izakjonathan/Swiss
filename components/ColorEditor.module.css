@@ -1,0 +1,38 @@
+.trigger{appearance:none;display:block;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:14px;text-transform:inherit;cursor:pointer}
+.trigger:hover{text-decoration:underline;text-underline-offset:3px}
+.dialog{--editor-paper:#fff;--editor-ink:#000;--editor-rule:#dedede;--editor-muted:#626262;--editor-error:#a61c16;position:fixed;inset:10px 0;margin:0 auto;width:calc(100% - 20px);max-width:640px;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:36px;background:var(--editor-paper);color:var(--editor-ink);color-scheme:light;overflow:auto;overscroll-behavior:contain;text-transform:none;font-size:14px;line-height:1.45;scrollbar-width:thin}
+.dialog::backdrop{background:rgb(0 0 0 / .78)}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 26px 20px;background:var(--editor-paper);border-bottom:1px solid var(--editor-rule)}
+.eyebrow{font-size:11px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em}
+.top h2{margin-top:8px;font-size:36px;line-height:1;letter-spacing:-.05em}
+.close{padding:7px 14px;border:1px solid var(--editor-ink);border-radius:100px;background:transparent;color:var(--editor-ink);font:inherit;font-size:12px;text-transform:uppercase;cursor:pointer}
+.intro{padding:24px 26px;color:var(--editor-muted);max-width:56ch}
+.section{padding:24px 26px 28px;border-top:1px solid var(--editor-rule)}
+.sectionTitle{display:flex;align-items:baseline;gap:14px}
+.sectionTitle>span{font-size:11px;color:var(--editor-muted)}
+.sectionTitle h3{margin:0;font:inherit;font-size:23px;line-height:1.15;letter-spacing:-.035em}
+.description{margin-top:8px;font-size:12px;color:var(--editor-muted)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.field{min-width:0}
+.field>label{display:block;margin-bottom:8px;font-size:11px;text-transform:uppercase}
+.inputRow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--editor-ink);padding-bottom:8px}
+.inputRow input[type=color]{flex:none;width:30px;height:30px;padding:0;border:0;background:transparent;cursor:pointer}
+.inputRow input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.inputRow input[type=color]::-webkit-color-swatch{border:1px solid var(--editor-rule);border-radius:50%}
+.inputRow input[type=color]::-moz-color-swatch{border:1px solid var(--editor-rule);border-radius:50%}
+.inputRow input[type=text]{min-width:0;width:100%;padding:5px 0;border:0;border-radius:0;background:transparent;color:var(--editor-ink);font:inherit;font-size:16px;line-height:1.25;text-transform:uppercase}
+.inputRow input[aria-invalid=true]{color:var(--editor-error)}
+.invalid{display:block;margin-top:5px;color:var(--editor-error);font-size:11px}
+.sample{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:96px;margin-top:22px;padding:18px;font-size:26px;line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.sample span{font-size:10px;line-height:1.4;letter-spacing:0;border-top:1px solid currentColor;padding-top:8px}
+.actions{position:sticky;bottom:0;z-index:2;padding:16px 26px 24px;background:var(--editor-paper);border-top:1px solid var(--editor-rule)}
+.status,.error{margin:0 0 12px;font-size:12px;line-height:1.4}
+.status{color:var(--editor-muted)}
+.error{color:var(--editor-error)}
+.buttons{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.reset,.retry{padding:6px 0;border:0;background:transparent;color:var(--editor-ink);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.retry{margin-bottom:12px}
+.save{min-height:44px;padding:11px 20px;border:1px solid var(--editor-ink);border-radius:100px;background:var(--editor-ink);color:var(--editor-paper);font:inherit;font-size:12px;text-transform:uppercase;cursor:pointer}
+.dialog button:disabled,.dialog input:disabled{opacity:.45;cursor:default}
+.dialog input:focus-visible,.dialog button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:700px){.top{padding:32px 40px 24px}.intro{padding:28px 40px}.section{padding:28px 40px 32px}.actions{padding:20px 40px 28px}.fields{gap:28px}}

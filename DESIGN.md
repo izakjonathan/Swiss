@@ -23,3 +23,9 @@ Hero typography fits both measured line width and available container height, wi
 Spring responses and reveal curves are preserved. Short landscape viewports below 500px use normal reading flow with 640px stages so every paragraph stays reachable; motion resumes in portrait. System reduced motion, black safe-area tint elements and the grey Ih Home Screen icon are retained.
 
 The hero scroll prompt automatically alternates its two labels on a six-second cycle: a 0.6-second eased roll every three seconds, following an initial three-second hold. It rolls upward into the alternate phrase and downward into the first phrase, matching the reference’s repeating motion. Hover does not interrupt the loop; other rolling links retain their hover behavior. Reduced-motion and landscape reading flow leave the first label static, and the anchor’s accessible name stays stable.
+
+## Testing editor
+
+A compact Editor button replaces the duplicated Works footer link, keeping the reference’s two-row, three-column footer geometry. The editor opens as one white 36px rounded, vertically scrolling dialog with section dividers, native colour pickers, hex fields, flat preview strips and a sticky save row. It has no tabs or nested cards. Closing or Escape restores the saved colours.
+
+Only original white panels receive `data-color-section`. Home controls its introduction; About and Services share their palettes with their landing tiles. Works controls its introduction and all project tiles. Each case study controls its white hero and four editorial panels. Explicit section selectors override only those panels; black stories, portrait/artwork panels, page backgrounds and footer themes do not reference the editable variables.

@@ -4,4 +4,4 @@ Personal portfolio content from `izakjonathan/webpage`, presented through the Sw
 
 Five case studies, About, Services and contact via izakhyllested@icloud.com. Source descriptions and project statuses are preserved. Case studies remain editorial text overviews; no invented project imagery or unsupported live-project URLs. The original source repository is unchanged.
 
-Content is maintained in `lib/content.json`. No database, environment variables or external runtime dependencies are required.
+Content is maintained in `lib/content.json`. The testing colour editor is opened from each footer as a single long card. Section palettes are persisted globally in a connected private Vercel Blob store using a server-only token; no database is required. Original black and image cards stay fixed.

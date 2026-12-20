@@ -21,7 +21,7 @@ Edit text in `lib/content.json`; shared layout in `components/Site.tsx`; persona
 
 ## Deployment
 
-`izakjonathan/Swiss` main is connected to Vercel project `swiss`. Push to main for production. No database or environment variables are needed. The source `webpage` repository remains unchanged. Search indexing is enabled for the personal portfolio. The grey Ih Home Screen icon and black browser tint are preserved.
+`izakjonathan/Swiss` main is connected to Vercel project `swiss`. Push to main for production. The colour editor uses a private Vercel Blob store connected to this project through the server-only `BLOB_READ_WRITE_TOKEN` environment variable. No database is required. The source `webpage` repository remains unchanged. Search indexing is enabled for the personal portfolio. The grey Ih Home Screen icon and black browser tint are preserved.
 
 ## Verification
 
@@ -40,3 +40,15 @@ Every page uses the original compact Swiss header, with Works/About links and a 
 Works now shares the landing page’s white rounded cards, black canvas and spring-driven stacking/shrinking motion. Run `node scripts/check-works-stack.mjs` to compare both pages side by side with synchronized scroll steps and reversals.
 
 Run `node scripts/check-shared-chrome.mjs` for reference-measured header/footer geometry, contact destinations and route-specific footer colors across every content page at mobile and desktop sizes.
+
+## Testing colour editor
+
+Open **Editor** in any footer. One long scrollable card contains a background/content colour pair for Home, Works, About, Services and each of the five case studies. About and Services cards on Home use their corresponding section palette. Black stories, black/image cards, the page canvas, browser edges and footers stay fixed.
+
+Changes preview immediately. **Save globally** persists them for every visitor; **Close** or Escape cancels unsaved changes. **Reset colours** restores the original palette as a draft until saved. The testing editor is publicly accessible from the footer.
+
+Settings are stored at `swiss/section-colours.json` in the private `swiss-colour-editor` Blob store. The SDK reads origin data for fresh settings and uses ETags for conditional writes. Server-rendered colours use a tagged cache; saves invalidate it and the root layout so new visits receive the saved palette before JavaScript. Existing tabs refresh colours when focused again. The storage token never reaches the browser.
+
+`npm run dev` uses ignored `.swiss-theme.local.json` locally. For a local production server, use `SWISS_THEME_LOCAL=1 npm start`; deployments use Blob. The editor reports a save error if shared storage is unavailable.
+
+After building, run `CHROMIUM_PATH=/path/to/chromium node scripts/check-colour-editor.mjs`. It tests two-browser persistence, server-rendered colours, black-panel restrictions, validation, conflicting saves, cancel/reset, keyboard dismissal and narrow/desktop layouts, then restores the original palette. Use `MOTION_TARGET` to verify the deployed store.

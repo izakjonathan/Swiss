@@ -29,3 +29,11 @@ Native Safari toolbar tint and physical-device scroll smoothness require device 
 Observed the live reference without pointer interaction for 13 seconds. Its two phrases alternate approximately every three seconds, rolling vertically for about 0.6 seconds with an eased finish, then holding still. The implementation uses a six-second CSS loop with the same cadence and direction changes; hover behavior for other links is preserved.
 
 Production build passes. Playwright observed two complete cycles without hovering at 390 × 844 and 1440 × 960, confirming Please scroll → Discover more → Please scroll repeats indefinitely. Timed filmstrip captures cover both settled labels and both transitions. Reduced motion keeps the first label static, the accessible name remains stable, clicking reaches the original anchor, and no browser errors occur. Evidence is under ignored `.impeccable/review/scroll-label`.
+
+## Global colour editor
+
+The production build and TypeScript pass with server-rendered theme CSS and static/ISR content routes. A private Vercel Blob store is connected to the project; local development and browser tests use an ignored file adapter.
+
+The editor suite passes 28 checks: real shared-storage API writes, live preview, a second browser receiving colours before JavaScript, section sharing, untouched black/image cards and footer surfaces, stale-write rejection, invalid/extra-section validation, same-origin writes, cancel/reset/Escape behaviour, 320px layout and desktop layout, with no browser errors. Original colours are restored after testing. Manual visual review covers the single long card at 320px, 390px and desktop sizes.
+
+The 27 header/footer geometry checks pass with the Editor button retaining the compact footer layout. The Home/Works movement comparison remains available with palette-independent colour assertions, so custom palettes do not falsely fail motion checks.
