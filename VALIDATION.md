@@ -1,38 +1,51 @@
-# Validation
+# Validation — mobile reference restoration
 
-- Production build: PASS (Next.js App Router, statically generated pages)
-- TypeScript: PASS
-- Browser routes: 18/18 PASS across 1440 × 960 and 390 × 844
-- All nine page routes return HTTP 200
-- Unknown project returns HTTP 404
-- All local images decode correctly; no missing font, image or video requests
-- No page overflow at either viewport
-- Header, project, home and about navigation: PASS
-- Home section anchor: PASS
-- Keyboard skip link: PASS
-- Motion pause control: PASS
-- Browser JavaScript errors: none
-- Independent rendered visual review: APPROVED after poster and motion control fixes
+Reference: https://swissminimal.framer.website/  
+Production: https://swiss-five-pi.vercel.app/  
+Repository: https://github.com/izakjonathan/Swiss
 
-The implementation recreates the supplied reference in native Next.js with local assets. It is not a Framer export. Production: https://swiss-five-pi.vercel.app. GitHub: https://github.com/izakjonathan/Swiss. Pushes to main deploy automatically.
+## Scope and evidence
 
-## Motion reference inspection
+The mobile audit found substantial differences outside the home page. This revision restores the white Works canvas, viewport-height pinned/shrinking project cards, the fading Works intro, all six project hero videos, three Works video tiles, fixed black studio/project stories, 12px story text, full-height stacked galleries, route-specific moving endings and the mobile studio image. Shared hero geometry, insets, line spacing, footer columns and 36px panel clipping now follow the reference; project heroes use its 46px radius.
 
-Playwright captured the live source and production site at 1440 × 960 and 390 × 844, sampling load, hover and 15 scroll positions. This revealed missing home panel pinning, shrink/lift progression, Works intro pinning, slower masked headline timing and scroll-linked footer typography. The restoration was compared through normal and reduced-motion filmstrips. Source reload timing was captured separately without waiting for fonts so the initial reveal was observable. Automated motion checks: 34 assertions passed. Desktop Chromium and a mobile viewport emulate the layout and browser preference; these checks do not establish native iOS Safari frame pacing.
+Playwright captured the live reference and the production build at 390 × 844 with identical native scroll gestures. Seven paired videos cover load reveals, gentle/fast scroll, stops/reversal, a step response, Works transitions, About parallax, the shared project gallery and actual touch navigation. Videos preserve original frame timestamps, with both halves on one playback clock. Responsive screenshots cover 320 × 740 and 430 × 932. A separate device-pixel-ratio-3 capture checks rounded clipping. Internal evidence lives outside the repository in `mobile-fix`; generated browser check output is ignored under `.impeccable/review`.
 
-Independent motion review: SHIP after correcting secondary heading timing. No remaining required fixes in the reviewed desktop/mobile normal and reduced-motion sequences.
+## Results
 
-## Continuous-scroll correction
+- Production build and TypeScript: pass.
+- Expanded parity suite: 95/95 assertions pass across all nine routes and representative 320, 390, 430 and 1440px widths.
+- General browser suite: 18/18 route/viewport checks pass, no JavaScript errors or horizontal overflow, local assets load, unknown projects return 404.
+- Footer/navigation suite: pass at four widths; no home panel remains at document bottom, both contact lines fit, Works opens at scroll zero and its in-page anchor reaches the first project.
+- Scroll response suite: 10/10 continuity, refresh-rate and easing checks pass.
+- Reduced-motion reading flow, pause/resume and video visibility are covered by the parity suite.
 
-Settled screenshots did not validate movement. Continuous native-wheel replay now captures scroll, stop, reversal and further scroll at both sizes, with original frame timestamps, per-rAF scroll/scale, and reference/before/updated comparison videos. The reference eases its scale behind raw scroll input; the earlier implementation did not. The revised response uses an exact overdamped spring fitted to the reference, stable 3D compositing, state preserved on resize, and media state changes outside the animation frame loop. Behavioral checks: 34 pass. Response continuity and refresh-rate checks: 6 pass. Frame pacing under recording is not used as a claim of native iPhone performance.
+At 390 × 844, document heights match the reference exactly:
 
+| Route family | Reference | Updated |
+| --- | ---: | ---: |
+| Home | 4398px | 4398px |
+| Works | 6990px | 6990px |
+| About | 3338px | 3338px |
+| Each of six project pages | 5222px | 5222px |
 
-## Footer, rounded clipping and easing correction
+Initial headline positions match to browser layout precision. The settled home scale after a 500px scroll is 0.800533 in both implementations. The controller uses separate damped springs for cards, galleries, story fades and horizontal contact lines, preserving state across resize; motion continues to settle after input stops.
 
-Compared the live Framer reference, production baseline and update at 390 × 844 and 1440 × 960 using continuous native scroll gestures, stops and reversals. Per-frame scroll/transform samples and videos are in the ignored `.impeccable/review/corners-footer/continuous` directory. Separate screenshots at device pixel ratio 3 inspect corner edges.
+## Deliberate differences and limits
 
-Observed causes: the contact section was shorter than the reference’s viewport-height section, leaving 267px of the last card visible at the mobile document bottom; corners used 40px instead of 36px; footer transforms followed raw scroll directly; headline easing and card spring parameters differed from the published reference. The update uses a full-height contact section, 36px rounded clipping, the reference’s separate card/contact springs and headline curve. The long footer phrase remains fitted and route navigation retains the smooth-scroll integration fix.
+The home “Work with us” line is fitted to stay fully readable, as requested, although the reference crops it. A fixed pause/resume control occupies the reference badge area. Framer's badge/runtime are omitted. All media and fonts are served locally. This is native Next.js/React and CSS, not an embedded Framer page.
 
-Verification: production build and TypeScript pass; all 18 route/viewport checks pass without browser errors or overflow; four-width footer/navigation checks confirm all panels clear the bottom, text fits and Works opens at scroll position zero; spring continuity/refresh-rate checks pass. All 38 motion checks and 10 spring continuity/refresh-rate checks pass. Reduced-motion controls and anchors remain functional. Continuous samples show the updated footer continuing to settle after input stops, as in the reference; the baseline snapped to raw scroll position. This is Chromium rendering evidence, not a physical iOS Safari performance measurement.
+Chromium phone emulation establishes visual geometry and movement comparisons. It does not establish physical iPhone Safari frame pacing or browser-toolbar behavior. Video playback phases can differ between independently loaded pages. Recorded input and frame timestamps can differ by one rendered frame.
 
-Reproduce paired continuous captures with `CHROMIUM_PATH=<browser> node scripts/audit-reference-motion.mjs`. Set `MOTION_TARGET=http://127.0.0.1:3000` for the local production build, or a deployed URL to audit that revision. Run `scripts/check-motion.mjs`, `scripts/check-footer-navigation.mjs` and `scripts/test-scroll-response.mjs` for behavioral regressions.
+## Reproduce
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+CHROMIUM_PATH=/path/to/chromium node scripts/check-local.mjs
+CHROMIUM_PATH=/path/to/chromium node scripts/check-site-parity.mjs
+CHROMIUM_PATH=/path/to/chromium node scripts/check-footer-navigation.mjs
+node scripts/test-scroll-response.mjs
+```
+
+Set `MOTION_TARGET` to a deployment URL for parity/footer checks against that deployment. `scripts/check-motion.mjs` delegates to the expanded parity suite. Capture-only scripts in `scripts/` can inspect a reference and candidate; capture output is excluded from Git.

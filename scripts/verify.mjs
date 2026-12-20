@@ -24,7 +24,7 @@ for(const width of [1440,390]){
  await page.getByRole('navigation').getByRole('link',{name:'About'}).click();await page.waitForURL('**/about');
  await page.goto('about:blank');await page.goto('http://127.0.0.1:3000');await page.keyboard.press('Tab');
  if((await page.locator(':focus').innerText()).toLowerCase()!=='skip to content')errors.push('Missing keyboard skip link');
- await page.getByRole('link',{name:'Discover more',exact:true}).click();
+ await page.getByRole('link',{name:'Please scroll',exact:true}).click();
  if(!page.url().endsWith('#tile-wrapper-2'))errors.push('Home scroll anchor failed');
  await page.getByRole('button',{name:'Resume motion'}).click();
  await page.getByRole('button',{name:'Pause motion'}).click();

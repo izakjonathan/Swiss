@@ -32,7 +32,8 @@
           "src": "/media/VyE6mAakOzEtRcYMISGC3cA6qhs.jpg",
           "alt": "Profile silhouette of a woman with long hair in blue neon lighting against a warm gradient background."
         }
-      ]
+      ],
+      "video": "/media/spotify.mp4"
     },
     {
       "slug": "patagonia",
@@ -66,7 +67,8 @@
           "src": "/media/4M62ybzm9e3C6JxctBd0bZVPv58.jpeg",
           "alt": "Misty mountain peaks shrouded in thick fog and low clouds."
         }
-      ]
+      ],
+      "video": "/media/patagonia.mp4"
     },
     {
       "slug": "oneill",
@@ -100,7 +102,8 @@
           "src": "/media/OLZ6obaAsAiyF1Aa3iv0cgxgQ.jpg",
           "alt": "Silhouette of a surfer in the water with a surfboard, city skyline visible in the distance at dusk."
         }
-      ]
+      ],
+      "video": "/media/oneill.mp4"
     },
     {
       "slug": "air-jordan",
@@ -134,7 +137,8 @@
           "src": "/media/hEVSl5hUVxgzkdO6m4vm7wCsjTw.jpg",
           "alt": "Silhouetted figure holding a basketball against a dark blue background."
         }
-      ]
+      ],
+      "video": "/media/air-jordan.mp4"
     },
     {
       "slug": "breitling",
@@ -168,7 +172,8 @@
           "src": "/media/0Gm5TcRYC0atR60bAytCl5c15bo.jpg",
           "alt": "Aerial view of a winding river cutting through a vast desert landscape at sunset."
         }
-      ]
+      ],
+      "video": "/media/breitling.mp4"
     },
     {
       "slug": "tokyo",
@@ -202,13 +207,14 @@
           "src": "/media/9L4A8d5dkvwTZLl03pbvH5hxUc.jpeg",
           "alt": "Silhouette of a person with long hair, lit from behind with warm orange light against a dark blue background."
         }
-      ]
+      ],
+      "video": "/media/tokyo.mp4"
     }
   ],
   "about": {
     "image": {
-      "src": "/media/Iq0uiF8ntqE0vyGYWOtK36WE.jpg",
-      "alt": "A street scene in Tokyo at night. Neon red dominates the right frame."
+      "src": "/media/UC93bdMTz0Sf84ZtC2Anb22w0.jpg",
+      "alt": "A Tokyo street at night with shop signs and neon light."
     },
     "story": "Welcome to Swiss Themes Studio, the brainchild of visionary designer Yuki Kurosawa, blending the essence of Swiss and Japanese creativity. Nestled in the heart of Shibuya, this studio embodies the art of minimalist storytelling, where less is truly more. With a commitment to collaboration, Swiss Theme Studio partners with internationally renowned brands to craft narratives that transcend borders and resonate globally. Join us on this creative journey, where Swiss precision meets Japanese innovation at Swiss Themes Studio. Join us on this creative journey, where Swiss precision meets Japanese innovation at Swiss Theme Studio, and let’s redefine storytelling together."
   },

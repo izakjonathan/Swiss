@@ -16,7 +16,8 @@ try{
   const cards=await page.locator('.stack-scene>.panel').evaluateAll(nodes=>nodes.map(e=>({bottom:e.getBoundingClientRect().bottom,radius:getComputedStyle(e).borderRadius})));
   if(cards.some(c=>c.bottom>0))throw Error(`${width}: a panel remains visible at the bottom`);
   if(cards.some(c=>c.radius!=='36px'))throw Error(`${width}: panel corners differ from the reference`);
-  const text=await page.locator('.contact-marquee>a>span').evaluateAll(nodes=>nodes.map(el=>{const r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect();return {text:el.textContent,left:b.left,right:b.right,width:innerWidth};}));
+  const text=await page.locator('.contact-marquee .scroll-copy').evaluateAll(nodes=>nodes.map(el=>{const r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect();return {text:el.textContent,left:b.left,right:b.right,width:innerWidth};}));
+  if(text.length!==2)throw Error(`${width}: contact text was not found`);
   if(text.some(t=>t.left<9||t.right>width-9))throw Error(`${width}: footer text clipped: ${JSON.stringify(text)}`);
   await page.screenshot({path:`.impeccable/review/footer-navigation/updated-${width}-bottom.png`});
   if(width===390||width===1440){

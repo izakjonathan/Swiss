@@ -1,140 +1,75 @@
 'use client';
-
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-import {advanceScrollSpring, contactResponse, type ScrollSpring} from '@/lib/scroll-spring';
-
-const clamp=(value:number)=>Math.max(0,Math.min(1,value));
-
+import {advanceScrollSpring,cardResponse,contactResponse,galleryResponse,introResponse,aboutResponse,storyResponse,type ScrollSpring,type SpringResponse} from '@/lib/scroll-spring';
+const clamp=(v:number)=>Math.max(0,Math.min(1,v));
+type Effect=ScrollSpring&{element:HTMLElement;start:number;height:number;response:SpringResponse;kind:'card'|'fade';written:string};
 export default function ScrollMotion(){
  const pathname=usePathname();
  useEffect(()=>{
-  const root=document.documentElement;
-  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const scenes=Array.from(document.querySelectorAll<HTMLElement>('.stack-scene'));
-  const contactLines=Array.from(document.querySelectorAll<HTMLElement>('.contact-marquee>a>span'));
+  const root=document.documentElement,preference=matchMedia('(prefers-reduced-motion: reduce)');
+  const groups=Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
+  const lines=Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-line]'));
   const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('video'));
-  const visibility=new Map<HTMLVideoElement,boolean>();
-  type Card=ScrollSpring & {element:HTMLElement;start:number;height:number;written:string};
-  let cards:Card[]=[];
-  let frame=0,previousTime=0,maximum=1,enabled=false;
-  let contact:ScrollSpring|null=null;
-  const contactWritten=new Map<HTMLElement,string>();
-  const mediaState=new Map<HTMLVideoElement,boolean>();
-
-  const revealObserver=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-    if(!entry.isIntersecting)continue;
-    const heading=entry.target as HTMLElement;
-    heading.dataset.revealState='visible';
-    revealObserver.unobserve(heading);
-   }
-  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
-  const headings=Array.from(document.querySelectorAll<HTMLElement>('.display[data-reveal]'));
-  for(const heading of headings){
-   // The server-rendered page remains readable without JavaScript.
-   if(!heading.closest('.panel-stack')&&heading.getBoundingClientRect().top>=window.innerHeight){
-    heading.dataset.revealState='pending';revealObserver.observe(heading);
-   }
-  }
-
+  const visible=new Map<HTMLVideoElement,boolean>(),mediaState=new Map<HTMLVideoElement,boolean>(),sceneStarts=new Map<Element,number>();
+  const parallax=document.querySelector<HTMLElement>('.parallax-media'),studio=document.querySelector<HTMLElement>('.studio-scene');
+  let effects:Effect[]=[],contact:ScrollSpring|null=null,enabled=false,maximum=1,studioStart=0,frame=0,lastTime=0;
+  const lineWritten=new Map<HTMLElement,string>();
   function update(time:number){
-   frame=0;
-   const seconds=previousTime?Math.min(.05,(time-previousTime)/1000):1/60;
-   previousTime=time;
-   const y=window.scrollY;
-   let moving=false;
-   for(let i=0;i<cards.length-1;i++){
-    const card=cards[i];
-    const target=enabled?clamp((y-card.start-20)/card.height):0;
-    const next=enabled?advanceScrollSpring(card,target,seconds):{position:0,velocity:0};
-    card.position=next.position;card.velocity=next.velocity;
+   frame=0;const dt=lastTime?Math.min(.05,(time-lastTime)/1000):1/60;lastTime=time;const y=scrollY;let moving=false;
+   for(const effect of effects){
+    const progress=clamp((y-effect.start)/effect.height),target=enabled?(effect.kind==='fade'?1-progress:progress):(effect.kind==='fade'?1:0);
+    const next=enabled?advanceScrollSpring(effect,target,dt,effect.response):{position:target,velocity:0};Object.assign(effect,next);
     moving ||= next.position!==target||next.velocity!==0;
-    const progress=clamp(next.position);
-    const transform=enabled?`perspective(1200px) translateY(${-100*progress}px) scale(${1-.35*progress})`:'';
-    if(transform!==card.written){card.element.style.transform=transform;card.written=transform;}
+    const p=clamp(next.position),value=effect.kind==='fade'?String(p):enabled?`perspective(1200px) translateY(${-100*p}px) scale(${1-.35*p})`:'';
+    if(value!==effect.written){effect.element.style[effect.kind==='fade'?'opacity':'transform']=value;effect.written=value;}
    }
-   const contactTarget=enabled?clamp((maximum-y)/maximum):0;
-   contact=enabled?advanceScrollSpring(contact??{position:contactTarget,velocity:0},contactTarget,seconds,contactResponse):{position:0,velocity:0};
-   moving ||= contact.position!==contactTarget||contact.velocity!==0;
-   const focusedLine=document.activeElement?.closest('.contact-marquee>a');
-   contactLines.forEach((line,i)=>{
-    const offset=focusedLine===line.parentElement?0:clamp(contact!.position)*(i%2?1550:-1360);
-    const transform=`translate3d(${offset}px,0,0)`;
-    if(contactWritten.get(line)!==transform){line.style.transform=transform;contactWritten.set(line,transform);}
-   });
+   const target=enabled?clamp((maximum-y)/maximum):0;
+   contact=enabled?advanceScrollSpring(contact??{position:target,velocity:0},target,dt,contactResponse):{position:0,velocity:0};
+   moving ||= contact.position!==target||contact.velocity!==0;
+   const focused=document.activeElement?.closest('.scroll-row');
+   for(const line of lines){const x=focused===line.parentElement?0:clamp(contact.position)*Number(line.dataset.offset);const value=`translate3d(${x}px,0,0)`;if(lineWritten.get(line)!==value){line.style.transform=value;lineWritten.set(line,value);}}
+   if(parallax)parallax.style.transform=enabled?`translateY(${(y-studioStart-20)*.5}px)`:'';
    if(moving&&enabled&&!document.hidden)frame=requestAnimationFrame(update);
   }
-  function schedule(){if(!frame){previousTime=0;frame=requestAnimationFrame(update);}}
+  function schedule(){if(!frame){lastTime=0;frame=requestAnimationFrame(update);}}
   function syncVideos(){
-   const y=window.scrollY;
    for(const video of videos){
-    const scene=video.closest<HTMLElement>('.stack-scene');
-    const index=scene?scenes.indexOf(scene):-1;
-    const nextStart=index>=0&&index+1<scenes.length?cards[index+1]?.start:undefined;
-    const covered=nextStart!==undefined&&y>=nextStart;
-    const play=enabled&&!document.hidden&&visibility.get(video)===true&&!covered;
-    if(mediaState.get(video)===play)continue;
-    mediaState.set(video,play);
-    if(play)void video.play().catch(()=>{});
-    else video.pause();
+    const scene=video.closest('.stack-scene'),next=scene?.nextElementSibling,nextStart=next?sceneStarts.get(next):undefined;
+    const play=enabled&&!document.hidden&&visible.get(video)===true&&!(nextStart!==undefined&&scrollY>=nextStart);
+    if(mediaState.get(video)===play)continue;mediaState.set(video,play);
+    if(play)void video.play().catch(()=>{});else video.pause();
    }
   }
-  function onScroll(){schedule();syncVideos();}
-  function onVisibility(){syncVideos();schedule();}
+  const top=(el:HTMLElement)=>el.getBoundingClientRect().top+scrollY;
   function measure(){
    enabled=root.dataset.motion?root.dataset.motion==='playing':!preference.matches;
    root.dataset.scrollMotion=enabled?'enabled':'disabled';
-   let start=0;
-   const group=document.querySelector<HTMLElement>('.panel-stack');
-   if(group)start=group.getBoundingClientRect().top+window.scrollY;
-   const existing=new Map(cards.map(card=>[card.element,card]));
-   const allCards=scenes.map(scene=>{
-    const element=scene.firstElementChild as HTMLElement;
-    const previous=existing.get(element);
-    const initial=enabled?clamp((window.scrollY-start-20)/scene.offsetHeight):0;
-    const card={element,start,height:scene.offsetHeight,position:previous?.position??initial,velocity:previous?.velocity??0,written:previous?.written??''};
-    start+=scene.offsetHeight+20;return card;
-   });
-   cards=allCards;
-   maximum=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-   for(const heading of headings){
-    if(!enabled){heading.dataset.revealState='settled';revealObserver.unobserve(heading);}
+   const previous=new Map(effects.map(e=>[e.element,e]));const next:Effect[]=[];sceneStarts.clear();
+   function add(element:HTMLElement,start:number,height:number,kind:Effect['kind'],response:SpringResponse){const old=previous.get(element),p=clamp((scrollY-start)/height);next.push({element,start,height,kind,response,position:old?.position??(kind==='fade'?1-p:p),velocity:old?.velocity??0,written:old?.written??''});}
+   for(const group of groups){
+    const scenes=Array.from(group.children) as HTMLElement[];let start=top(group);const height=scenes[0]?.offsetHeight||innerHeight,viewport=innerHeight;
+    scenes.forEach((scene,i)=>{
+     sceneStarts.set(scene,start);const panel=scene.firstElementChild as HTMLElement;
+     if(group.dataset.stack==='works'){
+      if(i===0)add(panel,top(group)+height+20-viewport-1,viewport,'fade',introResponse);
+      else add(panel,top(group)+2*height-viewport+99+(i-1)*height,viewport,'card',cardResponse);
+     }else if(i<scenes.length-1)add(panel,start+scene.offsetHeight+20-viewport-1,viewport,'card',group.dataset.stack==='gallery'?galleryResponse:cardResponse);
+     start+=scene.offsetHeight+20;
+    });
    }
-   contact??={position:enabled?clamp((maximum-window.scrollY)/maximum):0,velocity:0};
-   mediaState.clear();syncVideos();schedule();
+   const story=document.querySelector<HTMLElement>('.fixed-story'),gallery=document.querySelector<HTMLElement>('.gallery');
+   studioStart=studio?top(studio):0;
+   if(story){const h=innerHeight;const about=story.classList.contains('about-story');add(story,about?studioStart-h*.5+79:(gallery?top(gallery):2*h)-h-1,h,'fade',about?aboutResponse:storyResponse);}
+   effects=next;maximum=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   contact??={position:enabled?clamp((maximum-scrollY)/maximum):0,velocity:0};mediaState.clear();syncVideos();schedule();
   }
-  // The final card leaves with the document instead of shrinking behind the footer.
-  const videoObserver=new IntersectionObserver(entries=>{
-   for(const entry of entries)visibility.set(entry.target as HTMLVideoElement,entry.isIntersecting);
-   syncVideos();
-  },{threshold:.01});
-  videos.forEach(video=>videoObserver.observe(video));
-  const settingObserver=new MutationObserver(measure);
-  settingObserver.observe(root,{attributes:true,attributeFilter:['data-motion']});
-  const geometryObserver=new ResizeObserver(measure);
-  const track=document.querySelector('.panel-stack');
-  const footer=document.querySelector('footer');
-  if(track)geometryObserver.observe(track);
-  if(footer)geometryObserver.observe(footer);
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',measure);
-  document.addEventListener('visibilitychange',onVisibility);
-  document.addEventListener('focusin',schedule);
-  document.addEventListener('focusout',schedule);
-  preference.addEventListener('change',measure);
-  measure();
-  return ()=>{
-   cancelAnimationFrame(frame);revealObserver.disconnect();videoObserver.disconnect();settingObserver.disconnect();geometryObserver.disconnect();
-   window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',measure);
-   document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusin',schedule);
-   document.removeEventListener('focusout',schedule);
-   preference.removeEventListener('change',measure);
-   for(const card of cards)card.element.style.transform='';
-   contactLines.forEach(line=>line.style.transform='');
-   headings.forEach(heading=>delete heading.dataset.revealState);
-   delete root.dataset.scrollMotion;
-  };
+  function onScroll(){schedule();syncVideos();}function onVisibility(){syncVideos();schedule();}
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>visible.set(e.target as HTMLVideoElement,e.isIntersecting));syncVideos();},{threshold:.01});videos.forEach(v=>observer.observe(v));
+  const settings=new MutationObserver(measure);settings.observe(root,{attributes:true,attributeFilter:['data-motion']});
+  const geometry=new ResizeObserver(measure);const site=document.querySelector('.site');if(site)geometry.observe(site);
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',onVisibility);document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);preference.addEventListener('change',measure);measure();
+  return()=>{cancelAnimationFrame(frame);observer.disconnect();settings.disconnect();geometry.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',measure);document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusin',schedule);document.removeEventListener('focusout',schedule);preference.removeEventListener('change',measure);effects.forEach(e=>{e.element.style.transform='';e.element.style.opacity='';});lines.forEach(e=>e.style.transform='');if(parallax)parallax.style.transform='';delete root.dataset.scrollMotion;};
  },[pathname]);
  return null;
 }

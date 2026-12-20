@@ -1,20 +1,25 @@
-export type ScrollSpring = { position: number; velocity: number };
-export type SpringResponse = { slow: number; fast: number };
-
-// The reference's scroll effects use separate overdamped springs.
-// Cards: k=500, c=60, m=1. Contact: k=708, c=60, m=0.9.
-export const cardResponse: SpringResponse = {slow:-10,fast:-50};
-const contactRoot=Math.sqrt(60*60-4*.9*708);
-export const contactResponse: SpringResponse = {slow:(-60+contactRoot)/1.8,fast:(-60-contactRoot)/1.8};
-
-// Exact integration preserves the response at different refresh rates and reversals.
-export function advanceScrollSpring(state: ScrollSpring, target: number, seconds: number, response: SpringResponse=cardResponse): ScrollSpring {
- const {slow,fast}=response;
- const delta=state.position-target;
- const a=(state.velocity-fast*delta)/(slow-fast)*Math.exp(slow*seconds);
- const b=(slow*delta-state.velocity)/(slow-fast)*Math.exp(fast*seconds);
- const position=target+a+b;
- const velocity=slow*a+fast*b;
+export type ScrollSpring={position:number;velocity:number};
+export type SpringResponse={slow:number;fast:number}|{decay:number;frequency:number};
+export function springResponse(stiffness:number,damping:number,mass=1):SpringResponse{
+ const discriminant=damping*damping-4*mass*stiffness;
+ return discriminant>=0?{slow:(-damping+Math.sqrt(discriminant))/(2*mass),fast:(-damping-Math.sqrt(discriminant))/(2*mass)}:{decay:-damping/(2*mass),frequency:Math.sqrt(-discriminant)/(2*mass)};
+}
+export const cardResponse=springResponse(500,60);
+export const contactResponse=springResponse(708,60,.9);
+export const galleryResponse=springResponse(590,60,1.3);
+export const introResponse=springResponse(1000,48,.7);
+export const aboutResponse=springResponse(628,14,.1);
+export const storyResponse=springResponse(173,11,.1);
+// Exact solutions preserve velocity on reversal and across refresh rates.
+export function advanceScrollSpring(state:ScrollSpring,target:number,seconds:number,response:SpringResponse=cardResponse):ScrollSpring{
+ const delta=state.position-target;let position:number,velocity:number;
+ if('frequency'in response){
+  const {decay,frequency}=response;const a=delta,b=(state.velocity-decay*delta)/frequency,e=Math.exp(decay*seconds),c=Math.cos(frequency*seconds),s=Math.sin(frequency*seconds);
+  position=target+e*(a*c+b*s);velocity=e*((decay*a+frequency*b)*c+(decay*b-frequency*a)*s);
+ }else{
+  const {slow,fast}=response;const a=(state.velocity-fast*delta)/(slow-fast)*Math.exp(slow*seconds),b=(slow*delta-state.velocity)/(slow-fast)*Math.exp(fast*seconds);
+  position=target+a+b;velocity=slow*a+fast*b;
+ }
  if(Math.abs(position-target)<.00001&&Math.abs(velocity)<.0001)return {position:target,velocity:0};
  return {position,velocity};
 }

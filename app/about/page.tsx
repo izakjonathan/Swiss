@@ -1,4 +1,10 @@
-import { Hero, Title, Footer, Roll } from '@/components/Site';
+import {Hero,Title,Footer,SlidingLines,Story,Media} from '@/components/Site';
 import content from '@/lib/content.json';
 export const metadata={title:'About'};
-export default function About(){return <><Hero lines={['The','Studio']} scrollTo="studio" label="Please scroll"/><section className="panel story" id="studio"><div className="story-meta">Swiss Themes Studio</div><Title lines={['Tokyo','JPN']} as="h2"/><p>{content.about.story}</p></section><section className="panel studio-image"><div className="image-caption"><span>Swiss Themes Studio</span><span>Tokyo City</span></div><img src={content.about.image.src} alt={content.about.image.alt} loading="lazy"/></section><section className="contact-list" aria-label="Contact the studio">{[{text:'Drop us a line',href:'mailto:support@swissthemes.design'},{text:'Framer',href:'https://framer.com/@swiss-themes/?via=swissthemes'},{text:'Instagram',href:'https://instagram.com/'},{text:'Youtube',href:'https://youtube.com/'},{text:'+81 3 543 256',href:'tel:+813543256'}].map(item=><a href={item.href} key={item.text}><Roll>{item.text}</Roll><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M4 20 20 4M4 4h16v16"/></svg></a>)}</section><Footer contact={false}/></>;}
+export default function About(){return <div className="site site-about">
+ <div className="story-track"><span className="story-anchor" id="studio"/><div className="hero-scene"><Hero lines={['The','Studio']} scrollTo="studio" alternate="This is us"/></div></div>
+ <Story lines={['Tokyo','JPN']} copy={content.about.story} meta="Swiss Themes Studio" about/>
+ <section className="studio-scene" id="studio-image"><div className="panel studio-image"><Media image={content.about.image} parallax/><div className="image-caption"><span>Swiss Themes Studio</span><span>Tokyo City</span></div></div></section>
+ <SlidingLines className="contact-list" items={[{text:'Drop us a line',href:'mailto:mail@email.com'},{text:'Framer',href:'https://www.framer.com?via=swissthemes'},{text:'Instagram',href:'https://www.instagram.com'},{text:'Twitter',href:'https://www.twitter.com'},{text:'+81 3 543 256',href:'tel:+813543256'}]}/>
+ <Footer contact={false}/>
+ </div>;}
