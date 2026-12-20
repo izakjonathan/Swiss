@@ -64,3 +64,9 @@ CHROMIUM_PATH=/path/to/chromium node scripts/check-story-rendering.mjs
 The unchanged public styles pass 21/21 full-viewport story-pixel checks in WebKit and 21/21 in Chromium across all seven story pages.
 
 The WebKit pass uses iPhone viewport/touch emulation, scripted scroll positions and actual touch taps. It is not a physical iOS Safari test and does not measure native swipe momentum or address-bar animation.
+
+## Safari bottom-toolbar tint follow-up
+
+The user reported that the browser area still became white at document bottom after the root/body and theme-color change. Safari can derive its toolbar extension from fixed/sticky edge elements rather than the theme-color hint (WebKit issue 301756: https://bugs.webkit.org/show_bug.cgi?id=301756). The follow-up adds real opaque black elements at both viewport edges, enables `viewport-fit=cover`, makes the floating motion control black with white text, and accounts for the bottom safe-area inset in footer spacing and control positioning.
+
+`CHROMIUM_PATH=/path/to/chromium node scripts/check-browser-edges.mjs` checks full-viewport edge pixels at the top, 500px down, document bottom and back at the top on all nine routes. Run with `BROWSER_ENGINE=webkit` for WebKit. It also checks the black theme metadata and viewport-fit setting. Captures are saved under the ignored `.impeccable/review/browser-edges-*` directories. These are rendered-content checks; they do not capture the native Safari toolbar or prove physical-device tint behavior.

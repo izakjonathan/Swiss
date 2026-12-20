@@ -1,0 +1,28 @@
+import {chromium,webkit} from '@playwright/test';
+import utils from 'playwright-core/lib/utilsBundle';
+import {spawn} from 'node:child_process';
+import {mkdirSync,writeFileSync} from 'node:fs';
+const engine=process.env.BROWSER_ENGINE||'chromium',type=engine==='webkit'?webkit:chromium;
+const url=process.env.MOTION_TARGET||'http://127.0.0.1:3000';
+const server=process.env.MOTION_TARGET?null:spawn('node',['node_modules/next/dist/bin/next','start','--hostname','127.0.0.1'],{stdio:'ignore'});
+const out=`.impeccable/review/browser-edges-${engine}`,results=[];let browser;
+try{
+ if(server)for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
+ browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),...(process.env.MOTION_TARGET&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
+ mkdirSync(out,{recursive:true});
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:process.env.AUDIT_IGNORE_HTTPS_ERRORS==='1'});
+ for(const route of ['/','/works','/about',...['spotify','patagonia','oneill','air-jordan','breitling','tokyo'].map(s=>'/works/'+s)]){
+  await page.goto(url+route,{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
+  for(const [index,y]of [0,500,999999,0].entries()){
+   await page.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await page.waitForTimeout(400);
+   const path=`${out}/${route.slice(1).replaceAll('/','-')||'home'}-${index}.jpg`;
+   const image=utils.jpegjs.decode(await page.screenshot({path,type:'jpeg',quality:90}));let black=0;
+   for(const yy of[0,image.height-1])for(let x=0;x<image.width;x++){const i=(yy*image.width+x)*4;if(Math.max(image.data[i],image.data[i+1],image.data[i+2])<=32)black++;}
+   const passed=black/(image.width*2)>.98;results.push({route,y,index,black,passed});
+   if(!passed)throw Error(`${engine} ${route} at ${y}: viewport edge is not black`);
+  }
+  if(await page.locator('meta[name=theme-color]').getAttribute('content')!=='#000000')throw Error('Missing black theme metadata');
+  if(!(await page.locator('meta[name=viewport]').getAttribute('content')).includes('viewport-fit=cover'))throw Error('Viewport does not cover browser safe areas');
+ }
+ console.log(JSON.stringify({engine,captures:results.length,passed:results.filter(x=>x.passed).length,note:'Rendered viewport edges only; native Safari toolbar tint requires a physical device.'}));
+}finally{mkdirSync(out,{recursive:true});writeFileSync(out+'/checks.json',JSON.stringify(results,null,2));await browser?.close();server?.kill();}
