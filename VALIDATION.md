@@ -35,3 +35,9 @@ Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-refinement.mjs` after bu
 ## Landing header restoration
 
 Compared the live Framer reference at 390 × 844: brand and navigation start at x=36 and x=141; Contact starts at y=52 with approximately 16px height; the divider sits at y=105. The restored landing header matches those positions and keeps the original two links and 95px header height. Production build passes. Targeted layout checks cover 320 × 568, 390 × 844, 430 × 932, 1440 × 768 and 1440 × 960; hero content fits, header columns do not overlap and inner-page headers remain 124px. Orientation/navigation flow checks pass with the restored compact header.
+
+## Works matches the landing stack
+
+Works now has white rounded cards on black, including its footer canvas, and reuses the landing stack mode. The production build passes. A synchronized two-iframe Playwright comparison checks Home and Works at 390 × 844 and 1440 × 960, recording every animation frame for forward movement and reversal on both the intro and first content cards. Eight comparisons pass; the maximum observed scale difference is 0.000225 and vertical difference is below 0.065px. Settled scales match, intro opacity stays at one, all six Works panels have white backgrounds and 36px corners, cards clear the footer, the native anchor and project links work, and reduced motion restores reading flow. Side-by-side captures and recorded frame measurements are saved under ignored `.impeccable/review/works-stack`.
+
+Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-works-stack.mjs` after building, or set `MOTION_TARGET` to verify a deployment.
