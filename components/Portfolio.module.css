@@ -1,12 +1,16 @@
 .project{background:var(--portfolio-paper);color:var(--portfolio-ink)}
 .projectContent{flex-direction:column;justify-content:space-evenly;gap:var(--portfolio-gap)}
-.copy{font-size:clamp(12px,1.05vw,15px);line-height:1.45;max-width:48ch;text-align:center;text-wrap:pretty}
+.copy{font-size:var(--copy-size);line-height:1.5;max-width:46ch;text-align:center;text-wrap:pretty;text-transform:none}
 .editorial{padding:50px var(--pad)}
 .editorialContent{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:var(--portfolio-gap);border-bottom:1px solid currentColor;padding-block:var(--portfolio-gap)}
 .tags{max-width:42ch;text-align:center;line-height:1.5;font-size:12px}
 .projectNav{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:var(--portfolio-gap);padding:50px var(--pad);background:var(--portfolio-ink);color:var(--portfolio-paper);line-height:1.45}
+.projectNav a{display:flex;flex-direction:column;gap:8px;min-height:44px;padding-block:8px;transition:opacity .2s ease}
+.projectNav a:hover{opacity:.65}
 .projectNav a:last-child{text-align:right}
+.navLabel{font-size:11px;letter-spacing:.04em;opacity:.65}
+.navName{font-size:14px;line-height:1.4;text-transform:none}
 .intro{position:relative;z-index:2;display:flex;justify-content:center;padding:80px var(--pad);background:var(--portfolio-ink);color:var(--portfolio-paper)}
-.intro p{max-width:48ch;text-align:center;font-size:clamp(16px,2.1vw,28px);line-height:1.35;text-wrap:pretty}
+.intro p{max-width:42ch;text-align:center;font-size:clamp(18px,2.1vw,28px);line-height:1.4;text-wrap:pretty;text-transform:none}
 @media(min-width:768px){.editorialContent .copy{max-width:52ch}.projectNav{padding-inline:var(--rule-inset)}}
-@media(max-height:650px){.editorialContent,.projectContent{gap:12px}.editorialContent .display{font-size:clamp(48px,12vw,150px)}.copy{font-size:11px}}
+@media(max-height:650px){.editorial{padding-block:32px}.editorialContent,.projectContent{gap:16px}.editorialContent{padding-block:16px}}

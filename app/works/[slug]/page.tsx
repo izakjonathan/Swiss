@@ -14,7 +14,7 @@ export default async function Project({params}:{params:Promise<{slug:string}>}){
  <div className="story-track"><span className="story-anchor" id="story"/><div className="hero-scene"><Hero lines={p.title} scrollTo="story" label="Discover more" alternate="Please scroll"/></div></div>
  <Story lines={['The','Project']} copy={p.description} meta={<>{p.subtitle}<br/>{p.year} / {p.status}</>}/>
  <section className="panel-stack gallery" data-stack="gallery" aria-label={`${p.name} case study`}>{sections.map((section,i)=><div className="stack-scene" key={section.label}><article className={`panel ${styles.editorial}`}><div className="panel-label">{String(i+1).padStart(2,'0')} / {section.label}</div><div className={styles.editorialContent}><Title lines={section.lines} as="h2"/><p className={styles.copy}>{section.copy}</p></div></article></div>)}</section>
- <nav className={styles.projectNav} aria-label="More projects"><Link href={`/works/${previous.slug}`}>Previous project<br/>{previous.name}</Link><Link href="/works">All works</Link><Link href={`/works/${next.slug}`}>Next project<br/>{next.name}</Link></nav>
+ <nav className={styles.projectNav} aria-label="More projects"><Link href={`/works/${previous.slug}`}><span className={styles.navLabel}>Previous project</span><span className={styles.navName}>{previous.name}</span></Link><Link href="/works">All works</Link><Link href={`/works/${next.slug}`}><span className={styles.navLabel}>Next project</span><span className={styles.navName}>{next.name}</span></Link></nav>
  <Footer/>
  </div>;
 }

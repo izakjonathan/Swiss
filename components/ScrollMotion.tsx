@@ -50,7 +50,8 @@ export default function ScrollMotion(){
   }
   const top=(el:HTMLElement)=>el.getBoundingClientRect().top+scrollY;
   function measure(){
-   enabled=root.dataset.motion?root.dataset.motion==='playing':!preference.matches;
+   // Short landscape viewports use the existing reading flow so pinned cards cannot hide copy.
+   enabled=(root.dataset.motion?root.dataset.motion==='playing':!preference.matches)&&!matchMedia('(max-height:500px) and (orientation:landscape)').matches;
    root.dataset.scrollMotion=enabled?'enabled':'disabled';
    const previous=new Map(effects.map(e=>[e.element,e]));const next:Effect[]=[];sceneStarts.clear();
    function add(element:HTMLElement,start:number,height:number,kind:Effect['kind'],response:SpringResponse){const old=previous.get(element),p=clamp((scrollY-start)/height);next.push({element,start,height,kind,response,position:old?.position??(kind==='fade'?1-p:p),velocity:old?.velocity??0,written:old?.written??'',scale:old?.scale??{position:1-.35*p,velocity:0}});}

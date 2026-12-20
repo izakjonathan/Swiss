@@ -15,7 +15,7 @@ export function Title({lines,as='h1',entrance=false}:{lines:string[];as?:'h1'|'h
  // Switzer advance widths, minus the display's tracking; allow a small end inset.
  const widths:Record<string,number>=titleMetrics;
  const measure=Math.max(1,...lines.map(line=>Array.from(line.toUpperCase()).reduce((sum,char)=>sum+(widths[char]??.75)-.06,0)+.08));
- return <Tag className={`display${entrance?' entrance':''}`} style={{'--title-measure':measure} as React.CSSProperties}>{lines.map((line,i)=><span className="line" key={`${i}-${line}`}><span style={{'--line':i} as React.CSSProperties}>{line}</span></span>)}</Tag>;
+ return <Tag className={`display${entrance?' entrance':''}`} aria-label={lines.join(' ')} style={{'--title-measure':measure,'--title-height':lines.length*.8} as React.CSSProperties}>{lines.map((line,i)=><span className="line" key={`${i}-${line}`}><span style={{'--line':i} as React.CSSProperties}>{line}</span></span>)}</Tag>;
 }
 export function Media({image,video,priority=false,parallax=false}:{image:{src:string;alt:string};video?:string;priority?:boolean;parallax?:boolean}){
  return <div className={`media${parallax?' parallax-media':''}`}><Image src={image.src} alt={image.alt} fill sizes="100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>{video&&<video autoPlay muted loop playsInline preload={priority?'auto':'metadata'} poster={image.src} aria-hidden="true"><source src={video} type="video/mp4"/></video>}</div>;

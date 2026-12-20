@@ -30,3 +30,7 @@ After building, run `node scripts/check-portfolio.mjs`. It starts a temporary pr
 Additional checks: `node scripts/test-scroll-response.mjs`, `node scripts/check-footer-navigation.mjs`, `node scripts/check-motion-continuity.mjs`, `node scripts/check-browser-edges.mjs` and `node scripts/check-story-rendering.mjs`. These start their own server; set `MOTION_TARGET` to test a remote deployment. Generated evidence is excluded from Git.
 
 Historical reference capture scripts retain the original Framer demo routes and are for the archived comparison only. Native iOS browser chrome and perceived physical-device scroll smoothness require device verification.
+
+## Responsive refinement
+
+Hero titles fit the available height as well as width. Longer paragraphs use readable sentence case, with larger text and more line spacing. Navigation targets and footer spacing are expanded; short landscape screens use normal scrolling so every paragraph stays reachable. The Swiss spring responses, reveal curves, black browser edges and Ih icon are retained. Run `node scripts/check-refinement.mjs` for the five-size layout audit and landscape-to-portrait flow checks.

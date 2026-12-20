@@ -8,7 +8,7 @@ Repository: https://github.com/izakjonathan/Swiss
 
 Migrates the source portfolio biography, five project descriptions/statuses and all challenge/approach/solution/outcome sections, three services and their tags, original artwork, portrait and contact email. The source repository remains unchanged. Demo projects, promotional links and invented contact/social destinations are removed from rendered pages.
 
-The established motion controller and spring implementation are unchanged. Display sizing uses measured Switzer character advances to fit longer personal headings without clipping. Case-study editorial panels replace unrelated demonstration media. The black browser tint, Ih icon and system reduced-motion flow are retained.
+The established spring implementation and reveal curves are unchanged; the controller also selects normal reading flow for short landscape viewports. Display sizing uses measured Switzer character advances to fit longer personal headings without clipping. Case-study editorial panels replace unrelated demonstration media. The black browser tint, Ih icon and system reduced-motion flow are retained.
 
 ## Local verification
 
@@ -23,3 +23,11 @@ The established motion controller and spring implementation are unchanged. Displ
 - Mobile visual inspection covers hero, project list, biography, portrait, service and case-study layouts; full-page desktop/mobile captures saved under ignored `.impeccable/review/portfolio`.
 
 Native Safari toolbar tint and perceived physical-device scroll smoothness require verification on the device. Source case studies intentionally have text overviews pending genuine project screenshots; none were fabricated.
+
+## Responsive refinement verification
+
+The live baseline revealed clipped hero lines on shorter desktops and landscape phones, copy spilling outside landscape cards, and crowded 320px headers. The refined build passes 25 route/viewport layout captures across 320 × 568, 390 × 844, 844 × 390, 1440 × 768 and 1440 × 960 with no heading-height, copy-overlap, header-collision or page-overflow failures. Manual visual review covers desktop hero fit, narrow headers, service copy and case-study hierarchy.
+
+The 296-assertion portfolio suite, six continuity checks, 20 spring response checks and 18 rendered-story checks pass again. An additional normal-motion flow verifies that all four case-study paragraphs are reachable in landscape, fixed overviews use normal flow, portrait restores motion, navigation targets are at least 24px and Works opens at scroll zero.
+
+Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-refinement.mjs` after building. Set `REFINEMENT_PHASE=before` and `MOTION_TARGET` to capture a comparison baseline. Use `REFINEMENT_FLOWS_ONLY=1` to exercise orientation and navigation without recapturing the layout matrix.
