@@ -1,6 +1,6 @@
 .project{background:var(--portfolio-paper);color:var(--portfolio-ink)}
 .projectContent{flex-direction:column;justify-content:space-evenly;gap:var(--portfolio-gap)}
-.copy{font-size:var(--copy-size);line-height:1.5;max-width:46ch;text-align:center;text-wrap:pretty;text-transform:none}
+.copy{font-size:var(--copy-size);line-height:1.5;max-width:46ch;text-align:center;text-wrap:pretty;text-transform:var(--site-case)}
 .editorial{padding:50px var(--pad)}
 .editorialContent{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:var(--portfolio-gap);border-bottom:1px solid currentColor;padding-block:var(--portfolio-gap)}
 .tags{max-width:42ch;text-align:center;line-height:1.5;font-size:12px}
@@ -9,8 +9,8 @@
 .projectNav a:hover{opacity:.65}
 .projectNav a:last-child{text-align:right}
 .navLabel{font-size:11px;letter-spacing:.04em;opacity:.65}
-.navName{font-size:14px;line-height:1.4;text-transform:none}
+.navName{font-size:14px;line-height:1.4;text-transform:var(--site-case)}
 .intro{position:relative;z-index:2;display:flex;justify-content:center;padding:80px var(--pad);background:var(--portfolio-ink);color:var(--portfolio-paper)}
-.intro p{max-width:42ch;text-align:center;font-size:clamp(18px,2.1vw,28px);line-height:1.4;text-wrap:pretty;text-transform:none}
+.intro p{max-width:42ch;text-align:center;font-size:clamp(18px,2.1vw,28px);line-height:1.4;text-wrap:pretty;text-transform:var(--site-case)}
 @media(min-width:768px){.editorialContent .copy{max-width:52ch}.projectNav{padding-inline:var(--rule-inset)}}
 @media(max-height:650px){.editorial{padding-block:32px}.editorialContent,.projectContent{gap:16px}.editorialContent{padding-block:16px}}

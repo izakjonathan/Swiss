@@ -23,7 +23,7 @@
 .inputRow input[type=text]{min-width:0;width:100%;padding:5px 0;border:0;border-radius:0;background:transparent;color:var(--editor-ink);font:inherit;font-size:16px;line-height:1.25;text-transform:uppercase}
 .inputRow input[aria-invalid=true]{color:var(--editor-error)}
 .invalid{display:block;margin-top:5px;color:var(--editor-error);font-size:11px}
-.sample{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:96px;margin-top:22px;padding:18px;font-size:26px;line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.sample{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:96px;margin-top:22px;padding:18px;font-size:26px;line-height:1;letter-spacing:-.04em;text-transform:var(--site-case)}
 .sample span{font-size:10px;line-height:1.4;letter-spacing:0;border-top:1px solid currentColor;padding-top:8px}
 .actions{position:sticky;bottom:0;z-index:2;padding:16px 26px 24px;background:var(--editor-paper);border-top:1px solid var(--editor-rule)}
 .status,.error{margin:0 0 12px;font-size:12px;line-height:1.4}
@@ -36,3 +36,16 @@
 .dialog button:disabled,.dialog input:disabled{opacity:.45;cursor:default}
 .dialog input:focus-visible,.dialog button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(min-width:700px){.top{padding:32px 40px 24px}.intro{padding:28px 40px}.section{padding:28px 40px 32px}.actions{padding:20px 40px 28px}.fields{gap:28px}}
+
+.typography{padding:24px 26px 28px;border-top:1px solid var(--editor-rule)}
+.typography h3{margin:0;font:inherit;font-size:23px;line-height:1.15;letter-spacing:-.035em}
+.typography fieldset{margin:22px 0 0;padding:0;border:0;min-width:0}
+.typography legend{padding:0;margin-bottom:10px;font-size:11px;text-transform:uppercase}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{position:relative;cursor:pointer}
+.choices input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choices span{display:block;padding:10px 14px;min-height:44px;border:1px solid var(--editor-rule);border-radius:100px;font-size:13px}
+.choices input:checked+span{background:var(--editor-ink);color:var(--editor-paper);border-color:var(--editor-ink)}
+.choices input:focus-visible+span{outline:2px solid var(--editor-ink);outline-offset:3px}
+.choices input:disabled+span{opacity:.45}
+@media(min-width:700px){.typography{padding:28px 40px 32px}}

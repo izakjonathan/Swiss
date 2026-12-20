@@ -7,7 +7,7 @@ import {defaultTheme,parseTheme,type Theme,type ThemeSnapshot} from './theme';
 const pathname='swiss/section-colours.json';
 const localFile='.swiss-theme.local.json';
 const local=()=>process.env.SWISS_THEME_LOCAL==='1'||process.env.NODE_ENV==='development';
-export const THEME_TAG='swiss-section-colours-v1';
+export const THEME_TAG='swiss-section-colours-v2';
 export class ThemeConflict extends Error{}
 export async function readTheme():Promise<ThemeSnapshot>{
  if(local()){
@@ -20,7 +20,7 @@ export async function readTheme():Promise<ThemeSnapshot>{
  if(result.statusCode!==200)throw Error('Could not read the colour settings.');
  return {theme:parseTheme(await new Response(result.stream).json()),revision:result.blob.etag,available:true};
 }
-export const readCachedTheme=unstable_cache(readTheme,['swiss-section-colours-v1'],{tags:[THEME_TAG],revalidate:300});
+export const readCachedTheme=unstable_cache(readTheme,['swiss-section-colours-v2'],{tags:[THEME_TAG],revalidate:300});
 let localWrites:Promise<unknown>=Promise.resolve();
 export async function saveTheme(theme:Theme,revision:string|null):Promise<ThemeSnapshot>{
  if(local()){

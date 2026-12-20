@@ -1,6 +1,6 @@
 'use client';
 import {createContext,useCallback,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
-import {applyTheme,defaultTheme,HEX_COLOR,parseTheme,THEME_SECTIONS,type SectionId,type Theme,type ThemeSnapshot} from '@/lib/theme';
+import {applyTheme,defaultTheme,HEX_COLOR,parseTheme,THEME_SECTIONS,type FontFamily,type TextCase,type SectionId,type Theme,type ThemeSnapshot} from '@/lib/theme';
 import styles from './ColorEditor.module.css';
 
 const EditorContext=createContext<(()=>void)|null>(null);
@@ -23,7 +23,7 @@ export default function ColorEditor({initial,children}:{initial:ThemeSnapshot;ch
   setLoading(true);setError('');setStatus('');setConflict(false);
   try{
    const response=await fetch('/api/theme',{cache:'no-store',signal:controller.signal});const data=await response.json();
-   if(!response.ok)throw Error(data.error||'Colours could not be loaded.');
+   if(!response.ok)throw Error(data.error||'Settings could not be loaded.');
    accept({...data,theme:parseTheme(data.theme)});
   }catch(error){if((error as Error).name!=='AbortError'){setError((error as Error).message);setSaved(current=>({...current,available:false}));}}
   finally{if(!controller.signal.aborted)setLoading(false);}
@@ -54,21 +54,29 @@ export default function ColorEditor({initial,children}:{initial:ThemeSnapshot;ch
   const next={...draft,sections:{...draft.sections,[id]:{...draft.sections[id],[property]:value}}};
   setDraft(next);applyTheme(next);setStatus('');
  }
+ function typography(property:'family'|'casing',value:FontFamily|TextCase){
+  const next={...draft,typography:{...draft.typography,[property]:value}};setDraft(next);applyTheme(next);setStatus('');
+ }
  async function save(){
   if(!valid||saving||loading||!saved.available)return;
   setSaving(true);setError('');setStatus('');setConflict(false);
   try{
    const response=await fetch('/api/theme',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme:parseTheme(draft),revision:savedRef.current.revision})});
-   const data=await response.json();if(!response.ok){setConflict(!!data.conflict);throw Error(data.error||'Colours could not be saved.');}
+   const data=await response.json();if(!response.ok){setConflict(!!data.conflict);throw Error(data.error||'Settings could not be saved.');}
    accept({...data,theme:parseTheme(data.theme)});setStatus('Saved for everyone.');
   }catch(error){setError((error as Error).message);}
   finally{setSaving(false);}
  }
  return <EditorContext.Provider value={show}>{children}
   <dialog ref={dialog} className={styles.dialog} aria-labelledby="colour-editor-title" onCancel={event=>{event.preventDefault();close();}}>
-   <div className={styles.top}><div><p className={styles.eyebrow}>Testing / Site colours</p><h2 id="colour-editor-title">Editor</h2></div><button type="button" className={styles.close} onClick={close} disabled={saving}>Close</button></div>
+   <div className={styles.top}><div><p className={styles.eyebrow}>Testing / Site style</p><h2 id="colour-editor-title">Editor</h2></div><button type="button" className={styles.close} onClick={close} disabled={saving}>Close</button></div>
    <form onSubmit={event=>{event.preventDefault();void save();}}>
     <p className={styles.intro}>One colour pair per section. Saved changes apply to every visitor. Black panels and image cards stay fixed.</p>
+    <div className={styles.typography}>
+     <h3>Typography</h3><p className={styles.description}>One font and text case for the whole site.</p>
+     <fieldset disabled={loading||saving}><legend>Font family</legend><div className={styles.choices}>{([['switzer','Switzer'],['bricolage','Bricolage Grotesque']] as const).map(([value,label])=><label key={value}><input type="radio" name="font-family" value={value} checked={draft.typography.family===value} onChange={()=>typography('family',value)}/><span>{label}</span></label>)}</div></fieldset>
+     <fieldset disabled={loading||saving}><legend>Text case</legend><div className={styles.choices}>{([['upper','All caps'],['title','Title caps']] as const).map(([value,label])=><label key={value}><input type="radio" name="text-case" value={value} checked={draft.typography.casing===value} onChange={()=>typography('casing',value)}/><span>{label}</span></label>)}</div></fieldset>
+    </div>
     {THEME_SECTIONS.map((section,index)=>{
      const pair=draft.sections[section.id];
      return <section className={styles.section} key={section.id} aria-labelledby={`colours-${section.id}`}>
@@ -85,9 +93,9 @@ export default function ColorEditor({initial,children}:{initial:ThemeSnapshot;ch
      </section>;
     })}
     <div className={styles.actions}>
-     <p className={error?styles.error:styles.status} role="status" aria-live="polite">{loading?'Loading saved colours…':error||status||(dirty?'Unsaved changes':'Colours are up to date.')}</p>
-     {(conflict||(!saved.available&&!loading))&&<button type="button" className={styles.retry} onClick={()=>void load()} disabled={saving}>Reload saved colours</button>}
-     <div className={styles.buttons}><button type="button" className={styles.reset} disabled={loading||saving} onClick={()=>{const next=defaultTheme();setDraft(next);applyTheme(next);setStatus('');}}>Reset colours</button><button type="submit" className={styles.save} disabled={!dirty||!valid||loading||saving||!saved.available||conflict}>{saving?'Saving…':'Save globally'}</button></div>
+     <p className={error?styles.error:styles.status} role="status" aria-live="polite">{loading?'Loading saved settings…':error||status||(dirty?'Unsaved changes':'Settings are up to date.')}</p>
+     {(conflict||(!saved.available&&!loading))&&<button type="button" className={styles.retry} onClick={()=>void load()} disabled={saving}>Reload saved settings</button>}
+     <div className={styles.buttons}><button type="button" className={styles.reset} disabled={loading||saving} onClick={()=>{const next={...draft,sections:defaultTheme().sections};setDraft(next);applyTheme(next);setStatus('');}}>Reset colours</button><button type="submit" className={styles.save} disabled={!dirty||!valid||loading||saving||!saved.available||conflict}>{saving?'Saving…':'Save globally'}</button></div>
     </div>
    </form>
   </dialog>

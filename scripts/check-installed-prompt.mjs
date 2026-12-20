@@ -23,13 +23,24 @@ try{
   }
   const stage=await page.locator('.stack-scene').first().evaluate(e=>e.offsetHeight);assert.equal(stage,usable);
   const samples=[];
+  for(const family of ['switzer','bricolage'])for(const casing of ['upper','title']){
+  await page.evaluate(({family,casing})=>{document.documentElement.dataset.fontFamily=family;document.documentElement.dataset.textCase=casing;},{family,casing});await page.evaluate(()=>document.fonts.ready);
   for(const [name,time]of [['please',1000],['discover',4000],['please-again',7000],['discover-again',10000]]){
    await page.locator('.scroll-link .roll').evaluate((el,time)=>{for(const a of el.getAnimations({subtree:true})){a.pause();a.currentTime=time;}},time);
    const box=await page.locator('.scroll-link .roll').boundingBox();assert.ok(box.y>=0&&box.y+box.height<usable-20,'Prompt sits inside the usable Home Screen area');
    const colours=await page.locator('.hero').first().evaluate(e=>{const s=getComputedStyle(e);return{ink:s.color.match(/[\d.]+/g).slice(0,3).map(Number),paper:s.backgroundColor.match(/[\d.]+/g).slice(0,3).map(Number)};});
-   const screenshot=await page.screenshot({path:`${out}/${width}-${name}.png`});const ink=await sharp(screenshot).extract({left:Math.floor(box.x),top:Math.floor(box.y),width:Math.ceil(box.width),height:Math.ceil(box.height)}).removeAlpha().raw().toBuffer();let dark=0;for(let i=0;i<ink.length;i+=3){const toInk=colours.ink.reduce((n,c,j)=>n+(c-ink[i+j])**2,0),toPaper=colours.paper.reduce((n,c,j)=>n+(c-ink[i+j])**2,0);if(toInk<toPaper)dark++;}
-   assert.ok(dark>20,`${engine} ${width} ${name}: text pixels did not paint`);samples.push({name,box,dark});
+   const screenshot=await page.screenshot({path:`${out}/${width}-${family}-${casing}-${name}.png`});const ink=await sharp(screenshot).extract({left:Math.floor(box.x),top:Math.floor(box.y),width:Math.ceil(box.width),height:Math.ceil(box.height)}).removeAlpha().raw().toBuffer();let dark=0;for(let i=0;i<ink.length;i+=3){const toInk=colours.ink.reduce((n,c,j)=>n+(c-ink[i+j])**2,0),toPaper=colours.paper.reduce((n,c,j)=>n+(c-ink[i+j])**2,0);if(toInk<toPaper)dark++;}
+   assert.ok(dark>20,`${engine} ${width} ${name}: text pixels did not paint`);samples.push({family,casing,name,box,dark});
   }
+  }
+  const loop=await page.locator('.scroll-link .roll').evaluate(el=>{
+   const animations=el.getAnimations({subtree:true});const at=time=>{for(const a of animations){a.pause();a.currentTime=time;}const nodes=[...el.children].map(e=>new DOMMatrixReadOnly(getComputedStyle(e).transform).m42);return nodes};
+   return{out:Array.from({length:13},(_,i)=>at(3000+i*50)),back:Array.from({length:13},(_,i)=>at(6000+i*50)),before:at(8999),after:at(9000)};
+  });
+  for(const rows of [loop.out,loop.back])for(const row of rows)assert.ok(Math.abs((row[1]-row[0])-14)<.02,'Both phrases travel together without a gap');
+  assert.ok(loop.out.every((row,i)=>i===0||row[0]<=loop.out[i-1][0]),'First swap rolls upward');
+  assert.ok(loop.back.every((row,i)=>i===0||row[0]>=loop.back[i-1][0]),'Return swap rolls downward');
+  assert.ok(Math.abs(loop.before[0]-loop.after[0])<.02,'Cycle boundary has no reset jump');
   const scale=await page.locator('.stack-scene>.panel').first().evaluate(e=>new DOMMatrixReadOnly(getComputedStyle(e).transform).a);assert.equal(scale,1);
   await page.evaluate(()=>scrollTo({top:300,behavior:'instant'}));await page.waitForTimeout(800);assert.equal(await page.locator('.stack-scene').first().evaluate(e=>e.offsetHeight),stage,'Scroll gestures do not change scene height');
   await page.getByRole('button',{name:'Editor',exact:true}).click();await page.getByRole('dialog',{name:'Editor',exact:true}).waitFor();await page.waitForFunction(()=>![...document.querySelectorAll('dialog input')].some(e=>e.disabled));

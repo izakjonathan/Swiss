@@ -186,5 +186,10 @@
     "file": "public/media/izak-artwork.webp",
     "source": "https://github.com/izakjonathan/webpage/blob/main/public/hero-graphic.webp",
     "origin": "User portfolio artwork; migrated unchanged"
+  },
+  {
+    "file": "Next.js optimized Bricolage Grotesque / public/fonts/BricolageGrotesque-OFL.txt",
+    "source": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "origin": "Google Fonts, SIL Open Font License 1.1. Weight 400, self-hosted by next/font."
   }
 ]

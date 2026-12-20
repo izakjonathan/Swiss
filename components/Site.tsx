@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type {ReactNode} from 'react';
 import content from '@/lib/content.json';
-import titleMetrics from '@/lib/title-metrics.json';
+import fontMetrics from '@/lib/font-metrics.json';
 import {EditorButton} from '@/components/ColorEditor';
 import type {SectionId} from '@/lib/theme';
 
@@ -14,10 +14,16 @@ export function Header(){
 }
 export function Title({lines,as='h1',entrance=false}:{lines:string[];as?:'h1'|'h2';entrance?:boolean}){
  const Tag=as;
- // Switzer advance widths, minus the display's tracking; allow a small end inset.
- const widths:Record<string,number>=titleMetrics;
- const measure=Math.max(1,...lines.map(line=>Array.from(line.toUpperCase()).reduce((sum,char)=>sum+(widths[char]??.75)-.06,0)+.08));
- return <Tag className={`display${entrance?' entrance':''}`} aria-label={lines.join(' ')} style={{'--title-measure':measure,'--title-height':lines.length*.8} as React.CSSProperties}>{lines.map((line,i)=><span className="line" key={`${i}-${line}`}><span style={{'--line':i} as React.CSSProperties}>{line}</span></span>)}</Tag>;
+ // Precomputed advances keep server-rendered titles fitted before hydration.
+ const style:Record<string,number>={'--title-lines':lines.length};
+ for(const family of ['switzer','bricolage'] as const)for(const casing of ['upper','title'] as const){
+  const widths:Record<string,number>=fontMetrics[family];
+  style[`--measure-${family}-${casing}`]=Math.max(1,...lines.map(line=>{
+   const text=casing==='upper'?line.toUpperCase():line.replace(/(^|\s)(\S)/g,(_,space,letter)=>space+letter.toUpperCase());
+   return Array.from(text).reduce((sum,char)=>sum+(widths[char]??.75)-.06,0)+.12;
+  }));
+ }
+ return <Tag className={`display${entrance?' entrance':''}`} aria-label={lines.join(' ')} style={style as React.CSSProperties}>{lines.map((line,i)=><span className="line" key={`${i}-${line}`}><span style={{'--line':i} as React.CSSProperties}>{line}</span></span>)}</Tag>;
 }
 export function Media({image,video,priority=false,parallax=false}:{image:{src:string;alt:string};video?:string;priority?:boolean;parallax?:boolean}){
  return <div className={`media${parallax?' parallax-media':''}`}><Image src={image.src} alt={image.alt} fill sizes="100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>{video&&<video autoPlay muted loop playsInline preload={priority?'auto':'metadata'} poster={image.src} aria-hidden="true"><source src={video} type="video/mp4"/></video>}</div>;

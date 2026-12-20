@@ -33,7 +33,7 @@ Historical reference capture scripts retain the original Framer demo routes and 
 
 ## Responsive refinement
 
-Hero titles fit the available height as well as width. Longer paragraphs use readable sentence case, with larger text and more line spacing. Headers and footers use the original compact reference proportions; short landscape screens use normal scrolling so every paragraph stays reachable. The Swiss spring responses, reveal curves, black browser edges and Ih icon are retained. Run `node scripts/check-refinement.mjs` for the five-size layout audit and landscape-to-portrait flow checks.
+Hero titles fit the available height as well as width. Longer paragraphs keep larger text and more line spacing, following the globally selected case. Headers and footers use the original compact reference proportions; short landscape screens use normal scrolling so every paragraph stays reachable. The Swiss spring responses, reveal curves, black browser edges and Ih icon are retained. Run `node scripts/check-refinement.mjs` for the five-size layout audit and landscape-to-portrait flow checks.
 
 Every page uses the original compact Swiss header, with Works/About links and a slim Contact control. Footer columns and spacing match the reference, with a white Works footer and black footers elsewhere. Services remains accessible from its home panel and the shared footer.
 
@@ -54,3 +54,13 @@ Settings are stored at `swiss/section-colours.json` in the private `swiss-colour
 After building, run `CHROMIUM_PATH=/path/to/chromium node scripts/check-colour-editor.mjs`. It tests two-browser persistence, server-rendered colours, black-panel restrictions, validation, conflicting saves, cancel/reset, keyboard dismissal and narrow/desktop layouts, then restores the original palette. Use `MOTION_TARGET` to verify the deployed store.
 
 Installed Home Screen layouts use the measured usable viewport and bottom safe area to keep the hero scroll prompt visible. Standard browser sizing and motion calibration are unchanged. `node scripts/check-installed-prompt.mjs` verifies the two phrases as rendered pixels in simulated installed-iPhone viewports; set `BROWSER_ENGINE=webkit` to use WebKit.
+
+## Global typography
+
+The same footer editor contains exactly two font families: **Bricolage Grotesque** (the new default) and **Switzer** (the original). Choose **All caps** or **Title caps** for the whole site. Choices preview immediately and use the same global save, revision conflict protection, server rendering and focus refresh as colours. Reset colours leaves typography unchanged. Older colour-only documents migrate without changing any saved palette.
+
+Bricolage Grotesque is loaded at weight 400 through `next/font/google` and served from this site. Display tracking and the compact Swiss proportions are retained. Titles fit using measured advances for both families and cases; title-case masks leave room for descenders without changing the stack geometry or spring settings.
+
+`node scripts/check-typography.mjs` verifies the two-choice controls, shared persistence before JavaScript, palette preservation, invalid-font rejection and title fit across all nine routes at four widths in all four typography combinations. `node scripts/check-installed-prompt.mjs` checks 48 painted prompt states across three simulated installed-iPhone sizes. `BROWSER_ENGINE=webkit` selects WebKit. These are engine/viewport simulations, not a physical installed-iPhone test.
+
+`node scripts/compare-installed-reference.mjs` records the live reference and updated installed viewport side by side, including two full prompt cycles, scroll gestures and a reversal. The loop retains three-second swaps and 0.6-second travel; its easing is fitted to the reference's measured spring-like start and settling. Card spring and shrink calculations are unchanged. Generated captures stay outside source control.
