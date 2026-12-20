@@ -1,0 +1,7 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import MotionControl from '@/components/MotionControl';
+export const metadata:Metadata={title:{default:'Swiss Minimal',template:'%s — Swiss Minimal'},description:'A minimal creative studio portfolio. Built with Next.js.',robots:{index:false,follow:false}};
+export default function RootLayout({children}:{children:React.ReactNode}){
+ return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><main id="main">{children}</main><MotionControl/></body></html>;
+}

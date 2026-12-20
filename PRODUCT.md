@@ -1,0 +1,2 @@
+# Swiss Minimal Next.js
+A faithful framework reconstruction of https://swissminimal.framer.website/, requested by Izak. Includes the landing page, works index, six work details and about page. Preserve original visual direction and demo content. All content is editable in lib/content.json. No database or credentials required. Contact destinations remain the reference demo destinations until customized.

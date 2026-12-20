@@ -1,0 +1,217 @@
+{
+  "projects": [
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "client": "Spotify",
+      "year": 2023,
+      "title": [
+        "Sonic",
+        "Vibes"
+      ],
+      "closing": [
+        "Embrace the",
+        "Symphony",
+        "Symphony"
+      ],
+      "story": "SONIC VIBES is a vibrant canvas where sound meets sight, a testament to the synergy between music and art. Immersed in an exquisite palette of colors and enchanting lightscapes, we crafted a visual universe that mirrors Spotify’s iconic Highlights. Our team transformed young, emerging artists into captivating portraits that resonate with the pulsating beats of their music. Each frame is a melodic brushstroke, weaving a tale of passion, rhythm, and creativity. Experience the symphony of SONIC VIBES as we invite you to explore the world where sound transcends into visual poetry.",
+      "images": [
+        {
+          "src": "/media/PcPvah98y5Gn0ZErNn5UieoNCvg.jpeg",
+          "alt": "Silhouette of a woman with long hair standing against a warm orange-red gradient background."
+        },
+        {
+          "src": "/media/I4X1GExcYoyUqSGxzvF8PLIX0fk.jpg",
+          "alt": "Silhouette of a woman with long hair in profile against a dynamic, colorful light rays background."
+        },
+        {
+          "src": "/media/HjnNi1FDjxl8I1a9OSG3eLmFHfU.jpg",
+          "alt": "Towering pink and orange clouds illuminated by sunset light against a blue sky."
+        },
+        {
+          "src": "/media/VyE6mAakOzEtRcYMISGC3cA6qhs.jpg",
+          "alt": "Profile silhouette of a woman with long hair in blue neon lighting against a warm gradient background."
+        }
+      ]
+    },
+    {
+      "slug": "patagonia",
+      "name": "Patagonia",
+      "client": "Patagonia",
+      "year": 2023,
+      "title": [
+        "Wild",
+        "Journey"
+      ],
+      "closing": [
+        "Unleash the",
+        "Adventures",
+        "Adventures"
+      ],
+      "story": "In a cinematic odyssey that transcends borders, we partnered with Patagonia to embark on a visual voyage. WILD JOURNEY is an enigmatic narrative that follows the footsteps of a couple, their presence felt in every frame, yet never seen. It’s a testament to the powerful emotions that connect us to the world of Patagonia. Through the lens of our cameras, we captured the essence of their adventure across Asia, revealing breathtaking landscapes, untamed wilderness, and the subtle moments that bind them together. WILD JOURNEY is a symphony of authenticity, forging an unbreakable bond between Patagonia and the explorers at heart.",
+      "images": [
+        {
+          "src": "/media/3LjQJBufyNF03wg3SCvCqlZqC4.jpg",
+          "alt": "Alpine peaks partially obscured by swirling mist and fog."
+        },
+        {
+          "src": "/media/Bsy7KQ6cM9aANzKfRadoewqNuzE.jpg",
+          "alt": "Turbulent ocean waves with white foam and spray, illuminated by golden sunlight, with a surfboard visible on the left."
+        },
+        {
+          "src": "/media/64M5VWD1FMPwrrA2s1ubsUNnNMk.jpg",
+          "alt": "Aerial view of a winding road through forested landscape at golden hour with a vehicle on the road."
+        },
+        {
+          "src": "/media/4M62ybzm9e3C6JxctBd0bZVPv58.jpeg",
+          "alt": "Misty mountain peaks shrouded in thick fog and low clouds."
+        }
+      ]
+    },
+    {
+      "slug": "oneill",
+      "name": "O’Neill",
+      "client": "O’Neill",
+      "year": 2022,
+      "title": [
+        "Surf ",
+        "Scape"
+      ],
+      "closing": [
+        "Ride the",
+        "Urban Tide",
+        "Urban Tide"
+      ],
+      "story": "In a visual symphony where the urban meets the untamed, we joined forces with O’Neill to craft a mesmerizing tale. SURFSCAPE is a cinematic surfstory that thrives solely on moods, painting a vivid portrait of the city and nature coexisting in perfect harmony. As the skyline forms a striking backdrop to the rolling waves, we capture the essence of surf culture in its purest form. This is a story of endless horizons, where surfers become one with the elements, and the soul of the city pulses in rhythm with the ocean. „SURFSCAPE“ is a celebration of the indomitable spirit that defines O’Neill.",
+      "images": [
+        {
+          "src": "/media/7cxYkscvUrl92MoU6UjwDZwJ7Y.jpeg",
+          "alt": "City skyline silhouetted against a dramatic crimson sunset sky over dark water."
+        },
+        {
+          "src": "/media/W2IpVHDMRtI2mMlEydVPxasgso.jpg",
+          "alt": "Silhouette of a surfer riding a wave with arms outstretched at sunset or sunrise."
+        },
+        {
+          "src": "/media/sAM00MnzhJSXf7P36syczdwE1XM.jpg",
+          "alt": "Golden hour ocean waves rolling toward shore under a warm, hazy sky."
+        },
+        {
+          "src": "/media/OLZ6obaAsAiyF1Aa3iv0cgxgQ.jpg",
+          "alt": "Silhouette of a surfer in the water with a surfboard, city skyline visible in the distance at dusk."
+        }
+      ]
+    },
+    {
+      "slug": "air-jordan",
+      "name": "Air Jordan",
+      "client": "Nike",
+      "year": 2022,
+      "title": [
+        "The",
+        "Game"
+      ],
+      "closing": [
+        "PLAY THE",
+        "HEARTBEAT",
+        "HEARTBEAT"
+      ],
+      "story": "we teamed up with Nike to craft an atmospheric masterpiece for Air Jordan. AIR JORDAN UNLEASHED is not just a trailer; it’s a visual journey that transcends mere sneakers. Through the lens, we captured the essence of Air Jordan, where iconic style meets untamed spirit. This image film dances on the edge of athleticism and artistry, with every frame pulsating with the heartbeat of the urban jungle. Witness the power of AIR JORDAN UNLEASHED as we redefine the very essence of sneaker culture.",
+      "images": [
+        {
+          "src": "/media/91WKl7Q9wR69SYWU9V4ov8Zevu8.jpg",
+          "alt": "Silhouette of a shirtless man in contemplative pose against a bright, hazy background."
+        },
+        {
+          "src": "/media/rZMAFHVEjmC4EEAfrHWTslo50.jpg",
+          "alt": "A hunched figure in dark clothes stands in a foggy, concrete space between two pillars."
+        },
+        {
+          "src": "/media/vyZPqUPSNG3lfTBBR3xnkj5uZQ.jpeg",
+          "alt": "Close-up of a player's legs dribbling a basketball in a foggy, dimly lit gym."
+        },
+        {
+          "src": "/media/hEVSl5hUVxgzkdO6m4vm7wCsjTw.jpg",
+          "alt": "Silhouetted figure holding a basketball against a dark blue background."
+        }
+      ]
+    },
+    {
+      "slug": "breitling",
+      "name": "Breitling",
+      "client": "Breitling",
+      "year": 2021,
+      "title": [
+        "Live",
+        "Young"
+      ],
+      "closing": [
+        "Live Young",
+        "Stay Timeless",
+        "Stay Timeless"
+      ],
+      "story": "In the boundless desert, we partnered with Breitling to create a cinematic tribute to freedom and living young, aptly named „Ride Free.“ Follow a lone rider on a motorcycle journey through the solitude of the open desert, where the open road embodies the spirit of youth and liberation. As the miles unfold, this narrative becomes a poetic celebration of breaking free from conventions, where time stands still and adventure knows no bounds. „Ride Free“ embodies the spirit of youthful exploration, mirroring Breitling’s dedication to pushing the limits. inspired by the comics of lucky luke.",
+      "images": [
+        {
+          "src": "/media/dOA15da4KQEpM9pqcimTcyhY.jpeg",
+          "alt": "Silhouette of a person on a motorcycle riding across a flat desert landscape at sunset or dusk."
+        },
+        {
+          "src": "/media/MmXVkYMU6euzesZYhobCCJxMjRk.jpg",
+          "alt": "Aerial view of a motorcycle rider kicking up dust across a sandy desert landscape."
+        },
+        {
+          "src": "/media/jcyaWIFDTgVY5XOMZoiO0sdlwo.jpg",
+          "alt": "Back of a person's head silhouetted against a desert horizon at dusk."
+        },
+        {
+          "src": "/media/0Gm5TcRYC0atR60bAytCl5c15bo.jpg",
+          "alt": "Aerial view of a winding river cutting through a vast desert landscape at sunset."
+        }
+      ]
+    },
+    {
+      "slug": "tokyo",
+      "name": "Tokyo",
+      "client": "Monocle",
+      "year": 2021,
+      "title": [
+        "Urban",
+        "Shades"
+      ],
+      "closing": [
+        "Explore The",
+        "Unseen City",
+        "Unseen City"
+      ],
+      "story": "together with monocle magazine we present Urban Shades, an editorial story that ventures beyond the ordinary. In this captivating narrative, we explore a unique city through portraits that blend reality and imagination, where shadows and silhouettes paint a vivid picture of urban life. Through the interplay of light and darkness, Urban Shades unveils the city’s multifaceted character, where individuality thrives in the heart of the metropolis. discover tokyo’s hidden dimensions through the lens of Urban Shades.",
+      "images": [
+        {
+          "src": "/media/QiglQ9Zs3w7Huu9eeweOYz4j8I.jpg",
+          "alt": "Silhouette of a person with long hair sitting against a dark blue background."
+        },
+        {
+          "src": "/media/4qS5BmHjmVAuI6UzpHBOvm2F1Y.jpg",
+          "alt": "Hand silhouette with bright light shining across it against a blue sky background."
+        },
+        {
+          "src": "/media/2cgreyuiM29uBGiNeveRAdNYE6o.jpg",
+          "alt": "Cityscape at sunset with buildings silhouetted against a pink and orange sky."
+        },
+        {
+          "src": "/media/9L4A8d5dkvwTZLl03pbvH5hxUc.jpeg",
+          "alt": "Silhouette of a person with long hair, lit from behind with warm orange light against a dark blue background."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "image": {
+      "src": "/media/Iq0uiF8ntqE0vyGYWOtK36WE.jpg",
+      "alt": "A street scene in Tokyo at night. Neon red dominates the right frame."
+    },
+    "story": "Welcome to Swiss Themes Studio, the brainchild of visionary designer Yuki Kurosawa, blending the essence of Swiss and Japanese creativity. Nestled in the heart of Shibuya, this studio embodies the art of minimalist storytelling, where less is truly more. With a commitment to collaboration, Swiss Theme Studio partners with internationally renowned brands to craft narratives that transcend borders and resonate globally. Join us on this creative journey, where Swiss precision meets Japanese innovation at Swiss Themes Studio. Join us on this creative journey, where Swiss precision meets Japanese innovation at Swiss Theme Studio, and let’s redefine storytelling together."
+  },
+  "font": "/fonts/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2",
+  "video": "/media/9E147OlhHsfetjxlckZuLUjvBYU.mp4"
+}

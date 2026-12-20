@@ -1,1 +1,53 @@
-# Swiss
+# Swiss Minimal — Next.js
+
+Responsive Next.js reconstruction of https://swissminimal.framer.website/.
+
+## Run locally
+
+Requires Node.js 24 LTS (Node 20.9 or later also supported).
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Production
+
+```sh
+npm run build
+npm start
+```
+
+The GitHub repository is `izakjonathan/Swiss`, connected to the Vercel project `swiss`. Push to `main` for automatic production deployments; other branches receive previews. The project root is the repository root. Node.js 24, `npm ci`, and `npm run build` are configured. No environment variables, database or Framer subscription are needed for the implementation.
+
+## Pages
+
+- `/` — landing page, video work panel, studio panel, template panel, animated footer
+- `/works` — six projects
+- `/works/spotify`, `/works/patagonia`, `/works/oneill`, `/works/air-jordan`, `/works/breitling`, `/works/tokyo` — project pages
+- `/about` — studio page and contact links
+
+## Editing
+
+- `lib/content.json`: project names, descriptions, gallery images, font and video paths
+- `components/Site.tsx`: shared navigation, panels, headings and footer
+- `app/globals.css`: typography, spacing, responsive layout and motion
+- `app/page.tsx`: home page composition and headings
+- `public/media` and `public/fonts`: local assets
+
+All assets load from this project, with no Framer runtime or remote asset dependency. Native Next.js navigation, muted inline video, animated text links, entrance reveals, mobile layouts, keyboard focus and reduced-motion behavior are included.
+
+This is a demo reconstruction, retaining the reference branding and contact addresses. Replace these before using it as your own portfolio. Search indexing is disabled in `app/layout.tsx` for this demo. Asset origins are listed in `ASSETS.json`; the reference template and its media remain subject to their respective owners' licenses.
+
+## Validation
+
+```sh
+npm run typecheck
+npm run build
+```
+
+With the site running on port 3000 and Playwright's Chromium installed, run `node scripts/verify.mjs` for route, local-asset, keyboard, navigation, motion pause and responsive overflow checks. Captures are saved under `.impeccable/review`.
+
+To start a temporary production server and run all checks, use `node scripts/check-local.mjs` after building. Set `CHROMIUM_PATH` to an existing Chromium executable if needed.
