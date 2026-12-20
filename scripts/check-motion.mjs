@@ -19,9 +19,21 @@ try{
   check(first.top>10&&first.top<100,`${width}: outgoing panel stays pinned and lifts`);
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(1000);
   check(await page.locator('.stack-scene>.panel').first().evaluate(e=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(e).transform).a-1)<.0005),`${width}: reverse scroll restores panel`);
-  await page.getByRole('link',{name:'Discover more',exact:true}).click();await page.waitForTimeout(1300);
+  const settling=await page.evaluate(async()=>{
+   const line=document.querySelector('.contact-marquee>a>span');const samples=[];const start=performance.now();
+   scrollTo({top:innerHeight*.6,behavior:'instant'});
+   await new Promise(resolve=>{function tick(t){samples.push({t:t-start,y:scrollY,x:new DOMMatrixReadOnly(getComputedStyle(line).transform).m41});if(t-start<350)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});
+   return samples;
+  });
+  const afterStop=settling.filter(s=>s.t>100);
+  check(afterStop.length>3&&new Set(afterStop.map(s=>s.y)).size===1&&new Set(afterStop.map(s=>s.x.toFixed(2))).size>3,`${width}: footer eases after scroll input stops`);
+  check(afterStop.every((s,i)=>i===0||s.x>=afterStop[i-1].x),`${width}: footer decelerates toward its target without bouncing`);
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(1100);
+  // A native click avoids scrollIntoView moving a sticky scene during the test.
+  const scrollControl=await page.getByRole('link',{name:'Discover more',exact:true}).boundingBox();
+  await page.mouse.click(scrollControl.x+scrollControl.width/2,scrollControl.y+scrollControl.height/2);await page.waitForTimeout(1300);
   check(await page.locator('#tile-wrapper-2').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<25),`${width}: scroll link targets scene`);
-  await page.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));await page.waitForTimeout(200);
+  await page.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));await page.waitForTimeout(1200);
   const footer=page.locator('.contact-marquee>a>span').first();const before=await footer.evaluate(e=>getComputedStyle(e).transform);await page.waitForTimeout(500);
   check(before===await footer.evaluate(e=>getComputedStyle(e).transform),`${width}: footer does not loop without scrolling`);
   await page.getByRole('button',{name:'Pause motion'}).click();await page.waitForTimeout(80);

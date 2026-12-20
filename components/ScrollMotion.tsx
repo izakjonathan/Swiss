@@ -2,7 +2,7 @@
 
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-import {advanceScrollSpring, type ScrollSpring} from '@/lib/scroll-spring';
+import {advanceScrollSpring, contactResponse, type ScrollSpring} from '@/lib/scroll-spring';
 
 const clamp=(value:number)=>Math.max(0,Math.min(1,value));
 
@@ -17,7 +17,9 @@ export default function ScrollMotion(){
   const visibility=new Map<HTMLVideoElement,boolean>();
   type Card=ScrollSpring & {element:HTMLElement;start:number;height:number;written:string};
   let cards:Card[]=[];
-  let frame=0,previousTime=0,maximum=1,enabled=false,lastContactY=NaN;
+  let frame=0,previousTime=0,maximum=1,enabled=false;
+  let contact:ScrollSpring|null=null;
+  const contactWritten=new Map<HTMLElement,string>();
   const mediaState=new Map<HTMLVideoElement,boolean>();
 
   const revealObserver=new IntersectionObserver(entries=>{
@@ -49,14 +51,18 @@ export default function ScrollMotion(){
     card.position=next.position;card.velocity=next.velocity;
     moving ||= next.position!==target||next.velocity!==0;
     const progress=clamp(next.position);
-    const transform=enabled?`translate3d(0,${-100*progress}px,0) scale(${1-.35*progress})`:'';
+    const transform=enabled?`perspective(1200px) translateY(${-100*progress}px) scale(${1-.35*progress})`:'';
     if(transform!==card.written){card.element.style.transform=transform;card.written=transform;}
    }
-   if(y!==lastContactY&&!document.activeElement?.closest('.contact-marquee')){
-    lastContactY=y;
-    const remaining=enabled?clamp((maximum-y)/maximum):0;
-    contactLines.forEach((line,i)=>{line.style.transform=`translate3d(${remaining*window.innerWidth*(i%2?1.08:-.95)}px,0,0)`;});
-   }
+   const contactTarget=enabled?clamp((maximum-y)/maximum):0;
+   contact=enabled?advanceScrollSpring(contact??{position:contactTarget,velocity:0},contactTarget,seconds,contactResponse):{position:0,velocity:0};
+   moving ||= contact.position!==contactTarget||contact.velocity!==0;
+   const focusedLine=document.activeElement?.closest('.contact-marquee>a');
+   contactLines.forEach((line,i)=>{
+    const offset=focusedLine===line.parentElement?0:clamp(contact!.position)*(i%2?1550:-1360);
+    const transform=`translate3d(${offset}px,0,0)`;
+    if(contactWritten.get(line)!==transform){line.style.transform=transform;contactWritten.set(line,transform);}
+   });
    if(moving&&enabled&&!document.hidden)frame=requestAnimationFrame(update);
   }
   function schedule(){if(!frame){previousTime=0;frame=requestAnimationFrame(update);}}
@@ -95,7 +101,8 @@ export default function ScrollMotion(){
    for(const heading of headings){
     if(!enabled){heading.dataset.revealState='settled';revealObserver.unobserve(heading);}
    }
-   lastContactY=NaN;mediaState.clear();syncVideos();schedule();
+   contact??={position:enabled?clamp((maximum-window.scrollY)/maximum):0,velocity:0};
+   mediaState.clear();syncVideos();schedule();
   }
   // The final card leaves with the document instead of shrinking behind the footer.
   const videoObserver=new IntersectionObserver(entries=>{
@@ -105,18 +112,26 @@ export default function ScrollMotion(){
   videos.forEach(video=>videoObserver.observe(video));
   const settingObserver=new MutationObserver(measure);
   settingObserver.observe(root,{attributes:true,attributeFilter:['data-motion']});
+  const geometryObserver=new ResizeObserver(measure);
+  const track=document.querySelector('.panel-stack');
+  const footer=document.querySelector('footer');
+  if(track)geometryObserver.observe(track);
+  if(footer)geometryObserver.observe(footer);
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',measure);
   document.addEventListener('visibilitychange',onVisibility);
+  document.addEventListener('focusin',schedule);
   document.addEventListener('focusout',schedule);
   preference.addEventListener('change',measure);
   measure();
   return ()=>{
-   cancelAnimationFrame(frame);revealObserver.disconnect();videoObserver.disconnect();settingObserver.disconnect();
+   cancelAnimationFrame(frame);revealObserver.disconnect();videoObserver.disconnect();settingObserver.disconnect();geometryObserver.disconnect();
    window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',measure);
-   document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusout',schedule);
+   document.removeEventListener('visibilitychange',onVisibility);document.removeEventListener('focusin',schedule);
+   document.removeEventListener('focusout',schedule);
    preference.removeEventListener('change',measure);
    for(const card of cards)card.element.style.transform='';
+   contactLines.forEach(line=>line.style.transform='');
    headings.forEach(heading=>delete heading.dataset.revealState);
    delete root.dataset.scrollMotion;
   };
