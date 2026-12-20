@@ -54,3 +54,6 @@ html[data-scroll-motion="disabled"] .panel-stack .display .line>span{animation:n
 
 /* Keep the animated panel raster stable across starts, stops and reversals. */
 html[data-scroll-motion="enabled"] .stack-scene:not(:last-child)>.panel{backface-visibility:hidden;transform:translate3d(0,0,0)}
+
+/* Keep the long contact line readable when its scroll movement settles. */
+.contact-marquee>a:first-child{font-size:min(var(--display),14vw)}
