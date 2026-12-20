@@ -49,3 +49,18 @@ node scripts/test-scroll-response.mjs
 ```
 
 Set `MOTION_TARGET` to a deployment URL for parity/footer checks against that deployment. `scripts/check-motion.mjs` delegates to the expanded parity suite. Capture-only scripts in `scripts/` can inspect a reference and candidate; capture output is excluded from Git.
+
+## WebKit follow-up verification
+
+WebKit 27.2 passes the same 95 functional/parity assertions against production, plus five viewport/orientation transitions. Direct image-pixel inspection confirmed that story text was already painted in the original production captures; an apparent omission in the image preview was not a site defect. No public UI change was required by this follow-up.
+
+The added `scripts/check-story-rendering.mjs` captures full-viewport screenshots and decodes the rendered JPEG pixels inside the unobstructed story-copy bounds. It checks all six projects and About at 950px, 500px and 950px again to include scrolling and reversal. It inspects full viewport captures rather than element-only screenshots. Run with `BROWSER_ENGINE=webkit` or the default Chromium; the existing Playwright tooling supplies the image decoder. Browser binaries/system dependencies must be available.
+
+```sh
+BROWSER_ENGINE=webkit node scripts/check-story-rendering.mjs
+CHROMIUM_PATH=/path/to/chromium node scripts/check-story-rendering.mjs
+```
+
+The unchanged public styles pass 21/21 full-viewport story-pixel checks in WebKit and 21/21 in Chromium across all seven story pages.
+
+The WebKit pass uses iPhone viewport/touch emulation, scripted scroll positions and actual touch taps. It is not a physical iOS Safari test and does not measure native swipe momentum or address-bar animation.
