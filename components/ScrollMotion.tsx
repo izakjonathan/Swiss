@@ -1,9 +1,9 @@
 'use client';
 import {useEffect} from 'react';
 import {usePathname} from 'next/navigation';
-import {advanceScrollSpring,cardResponse,contactResponse,galleryResponse,introResponse,aboutResponse,storyResponse,type ScrollSpring,type SpringResponse} from '@/lib/scroll-spring';
+import {advanceScrollSpring,cardResponse,contactResponse,galleryResponse,introResponse,aboutResponse,storyResponse,visualRest,type ScrollSpring,type SpringResponse} from '@/lib/scroll-spring';
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
-type Effect=ScrollSpring&{element:HTMLElement;start:number;height:number;response:SpringResponse;kind:'card'|'fade';written:string};
+type Effect=ScrollSpring&{element:HTMLElement;start:number;height:number;response:SpringResponse;kind:'card'|'fade';written:string;scale:ScrollSpring};
 export default function ScrollMotion(){
  const pathname=usePathname();
  useEffect(()=>{
@@ -16,12 +16,19 @@ export default function ScrollMotion(){
   let effects:Effect[]=[],contact:ScrollSpring|null=null,enabled=false,maximum=1,studioStart=0,frame=0,lastTime=0;
   const lineWritten=new Map<HTMLElement,string>();
   function update(time:number){
-   frame=0;const dt=lastTime?Math.min(.05,(time-lastTime)/1000):1/60;lastTime=time;const y=scrollY;let moving=false;
+   frame=0;const dt=lastTime?Math.max(0,(time-lastTime)/1000):1/60;lastTime=time;const y=scrollY;let moving=false;
    for(const effect of effects){
     const progress=clamp((y-effect.start)/effect.height),target=enabled?(effect.kind==='fade'?1-progress:progress):(effect.kind==='fade'?1:0);
-    const next=enabled?advanceScrollSpring(effect,target,dt,effect.response):{position:target,velocity:0};Object.assign(effect,next);
+    const next=enabled?advanceScrollSpring(effect,target,dt,effect.response,effect.kind==='fade'?visualRest:undefined):{position:target,velocity:0};Object.assign(effect,next);
     moving ||= next.position!==target||next.velocity!==0;
-    const p=clamp(next.position),value=effect.kind==='fade'?String(p):enabled?`perspective(1200px) translateY(${-100*p}px) scale(${1-.35*p})`:'';
+    const p=clamp(next.position);
+    if(effect.kind==='card'){
+     const scaleTarget=enabled?1-.35*progress:1;
+     effect.scale=enabled?advanceScrollSpring(effect.scale,scaleTarget,dt,effect.response,visualRest):{position:1,velocity:0};
+     moving ||= effect.scale.position!==scaleTarget||effect.scale.velocity!==0;
+    }
+    const scale=Math.max(.65,Math.min(1,effect.scale.position));
+    const value=effect.kind==='fade'?String(p):enabled?`perspective(1200px) translateY(${-100*p}px) scale(${scale})`:'';
     if(value!==effect.written){effect.element.style[effect.kind==='fade'?'opacity':'transform']=value;effect.written=value;}
    }
    const target=enabled?clamp((maximum-y)/maximum):0;
@@ -46,9 +53,9 @@ export default function ScrollMotion(){
    enabled=root.dataset.motion?root.dataset.motion==='playing':!preference.matches;
    root.dataset.scrollMotion=enabled?'enabled':'disabled';
    const previous=new Map(effects.map(e=>[e.element,e]));const next:Effect[]=[];sceneStarts.clear();
-   function add(element:HTMLElement,start:number,height:number,kind:Effect['kind'],response:SpringResponse){const old=previous.get(element),p=clamp((scrollY-start)/height);next.push({element,start,height,kind,response,position:old?.position??(kind==='fade'?1-p:p),velocity:old?.velocity??0,written:old?.written??''});}
+   function add(element:HTMLElement,start:number,height:number,kind:Effect['kind'],response:SpringResponse){const old=previous.get(element),p=clamp((scrollY-start)/height);next.push({element,start,height,kind,response,position:old?.position??(kind==='fade'?1-p:p),velocity:old?.velocity??0,written:old?.written??'',scale:old?.scale??{position:1-.35*p,velocity:0}});}
    for(const group of groups){
-    const scenes=Array.from(group.children) as HTMLElement[];let start=top(group);const height=scenes[0]?.offsetHeight||innerHeight,viewport=innerHeight;
+    const scenes=Array.from(group.children) as HTMLElement[];let start=top(group);const height=scenes[0]?.offsetHeight||innerHeight,viewport=height;
     scenes.forEach((scene,i)=>{
      sceneStarts.set(scene,start);const panel=scene.firstElementChild as HTMLElement;
      if(group.dataset.stack==='works'){
@@ -60,12 +67,15 @@ export default function ScrollMotion(){
    }
    const story=document.querySelector<HTMLElement>('.fixed-story'),gallery=document.querySelector<HTMLElement>('.gallery');
    studioStart=studio?top(studio):0;
-   if(story){const h=innerHeight;const about=story.classList.contains('about-story');add(story,about?studioStart-h*.5+79:(gallery?top(gallery):2*h)-h-1,h,'fade',about?aboutResponse:storyResponse);}
-   effects=next;maximum=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+   if(story){const h=document.querySelector<HTMLElement>('.hero-scene')?.offsetHeight||innerHeight;const about=story.classList.contains('about-story');add(story,about?studioStart-h*.5+79:(gallery?top(gallery):2*h)-h-1,h,'fade',about?aboutResponse:storyResponse);}
+   effects=next;
+   // Match the CSS scene viewport; collapsing browser chrome must not change progress mid-gesture.
+   const viewport=document.querySelector<HTMLElement>('.stack-scene,.hero-scene')?.offsetHeight||innerHeight;
+   maximum=Math.max(1,document.documentElement.scrollHeight-viewport);
    contact??={position:enabled?clamp((maximum-scrollY)/maximum):0,velocity:0};mediaState.clear();syncVideos();schedule();
   }
-  function onScroll(){schedule();syncVideos();}function onVisibility(){syncVideos();schedule();}
-  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>visible.set(e.target as HTMLVideoElement,e.isIntersecting));syncVideos();},{threshold:.01});videos.forEach(v=>observer.observe(v));
+  function onScroll(){schedule();syncVideos();}function onVisibility(){syncVideos();if(document.hidden){cancelAnimationFrame(frame);frame=0;lastTime=0;}else schedule();}
+  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>visible.set(e.target as HTMLVideoElement,e.isIntersecting));syncVideos();},{threshold:.01,rootMargin:`${innerHeight}px 0px`});videos.forEach(v=>observer.observe(v));
   const settings=new MutationObserver(measure);settings.observe(root,{attributes:true,attributeFilter:['data-motion']});
   const geometry=new ResizeObserver(measure);const site=document.querySelector('.site');if(site)geometry.observe(site);
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);document.addEventListener('visibilitychange',onVisibility);document.addEventListener('focusin',schedule);document.addEventListener('focusout',schedule);preference.addEventListener('change',measure);measure();

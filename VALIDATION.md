@@ -74,3 +74,15 @@ The user reported that the browser area still became white at document bottom af
 ## Motion toggle removal
 
 Removed the shared Pause/Resume motion control, its client component and unused styles at the user's request. Motion continues to follow the operating-system reduced-motion preference through the existing scroll controller. Browser suites now check that the toggle is absent and that changing the system preference disables animation and video. The black Safari viewport-edge layers remain in place.
+
+## Motion-quality refinement from the iPhone reference recording
+
+The supplied 12.23-second recording shows the Framer reference launched from the Home Screen, with its load reveal followed by card transitions around 6–9 seconds. It does not show the candidate on the same physical phone, so it cannot establish a direct device-FPS comparison. The reference and baseline were additionally replayed with identical native scroll input at 390 × 797, device pixel ratio 3, with 4× CPU throttling in Chromium.
+
+The measured scale-stability time after the first scroll stopped was 400ms for the reference, approximately 967ms for the baseline, and 400ms after this refinement. The previous shared normalized spring kept scale changing until the more precise lift finished. Scale and lift now have independent rest behavior. The bottom entrance control also now uses the reference's actual 200px travel, opacity fade, 2.5s duration and 0.8s delay instead of 300px / 2s / 0.6s.
+
+Other changes: native rounded overflow replaces the redundant clip-path; upcoming video is warmed before entry; animation progress uses the CSS scene viewport; elapsed time is preserved across long frames, with the clock reset when returning from a background tab. Controlled trace paint/raster work fell in the updated replay, but this is not a physical-device frame-rate benchmark.
+
+Validation: build/TypeScript pass; all 96 geometry/functional assertions pass; 20 spring response checks pass; all six new continuity checks pass in both Chromium and WebKit. The continuity test includes a visual viewport API change without a CSS scene resize and rendered video-corner pixels.
+
+Reference, baseline and updated continuous recordings and trace evidence are kept outside the repository in `motion-refinement`. The final comparison video presents reference and updated output on one playback clock. Device-level smoothness still needs confirmation against the updated build on an iPhone.

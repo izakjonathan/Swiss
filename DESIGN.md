@@ -19,14 +19,18 @@ At 390×844, document heights match the reference: Home 4398px, Works 6990px, Ab
 
 ## Motion
 
-Only the intended load headings use masked entrance motion: 300px travel, two seconds, cubic-bezier(.11,.68,.17,.99), with 0.2-second stagger. Header enters from -200px over 2.5 seconds after 0.8 seconds. Inner-page headings are already settled when their stages enter, avoiding the earlier late masks.
+Only the intended load headings use masked entrance motion: 300px travel, two seconds, cubic-bezier(.11,.68,.17,.99), with 0.2-second stagger. Header enters from -200px over 2.5 seconds after 0.8 seconds. The bottom scroll control enters from 200px with an opacity fade over 2.5 seconds after 0.8 seconds. Inner-page headings are already settled when their stages enter, avoiding the earlier late masks.
 
-Scroll effects use exact integration of the reference's spring responses, retaining position and velocity across events, stops, reversals and resize. Home cards use k500/c60/m1; gallery cards k590/c60/m1.3; horizontal text k708/c60/m0.9. Works intro and both fixed story types have their separate source fade responses. Native document scrolling is unchanged. The controller measures natural scene geometry, uses the visible viewport for scroll thresholds, and writes transforms/opacity through one scheduled animation frame loop. The loop stops when settled. Media visibility and covered-card playback are managed outside it.
+Scroll effects use exact integration of the reference's spring responses, retaining position and velocity across events, stops, reversals and resize. Home cards use k500/c60/m1; gallery cards k590/c60/m1.3; horizontal text k708/c60/m0.9. Works intro and both fixed story types have their separate source fade responses. Native document scrolling is unchanged. The controller measures natural scene geometry, uses the CSS scene viewport for scroll thresholds, and writes transforms/opacity through one scheduled animation frame loop. The loop stops when settled. Media visibility and covered-card playback are managed outside it.
 
 Horizontal rows travel from -1360px/+1550px according to whole-document scroll progress. Home's first contact phrase is fitted to stay readable, preserving the user's explicit preference over the clipped reference. Contact line heights remain measured from the source typography so this does not shift the footer.
 
 ## Retained accessibility and navigation
 
-The pause/resume control is fixed in the source utility-badge position; it no longer changes document height. Reduced motion removes pinning, scaling and entrance masks, lays the story stages into normal reading flow and shows video posters. Native links, keyboard focus, a skip link and the Next.js smooth-scroll integration remain. Works route navigation resets to the top without reverse scrolling; its in-page anchor lands on the same first-card boundary as the reference.
+The user removed the pause/resume control. Reduced motion removes pinning, scaling and entrance masks, lays the story stages into normal reading flow and shows video posters. Native links, keyboard focus, a skip link and the Next.js smooth-scroll integration remain. Works route navigation resets to the top without reverse scrolling; its in-page anchor lands on the same first-card boundary as the reference.
 
 All fonts, photography and videos are local. ASSETS.json records source provenance. The native implementation preserves the demonstration content and contact destinations; they are not production business details.
+
+Scale and lift settle independently: scale uses the reference motion-value rest thresholds (0.001 value / 0.01 per second), while lift keeps its more precise pixel tail. Visible elapsed time is not capped to 50ms per frame; the exact spring solver catches up after a long frame. Background visibility changes cancel the pending animation frame and restart its clock on return.
+
+Cards use native rounded overflow clipping without a second clip-path mask. Video playback is warmed within one viewport of entry, with covered-card and reduced-motion pauses retained. Scene progress uses the measured CSS stage height, avoiding changes from a transient browser viewport-height API update.
