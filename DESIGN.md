@@ -12,13 +12,13 @@ Black canvas, 10px desktop outer gutters and 40px corner radii. White viewport p
 
 ## Motion
 
-Home uses a 100svh panel track with 20px gaps. Its first three scenes stick to the viewport while their panels scale from 1 to 0.65 and lift 0 to -100px as the following scene crosses one viewport. The last scene leaves normally. The Works intro pins at full scale behind the list; About and project intros use normal scrolling.
+Home uses a 100svh panel track with 20px gaps. Its first three scenes stick to the viewport while their panels scale from 1 to 0.65 and lift 0 to -100px as the following scene crosses one viewport. The scale/lift progress follows the measured overdamped response (stiffness 300, damping 35, mass 1), integrated analytically with poles -15 and -20. It continues settling between scroll events and retains state across browser resize events. The last scene leaves normally. The Works intro pins at full scale behind the list; About and project intros use normal scrolling.
 
 Headlines reveal through line masks from translateY(300px), with 2.2-second deceleration and 0.2-second line stagger. Home panel titles complete their entrance together with the page, so they are readable during handoff. Other offscreen headings reveal once when entering. Header and scroll affordance enter after the first headline begins. Rolling small text links retain hover feedback.
 
 Contact typography moves in opposing horizontal directions according to scroll progress; it does not loop autonomously. The looped silent video pauses offscreen, when covered, in a hidden tab or when motion is paused. Reduced motion shows text immediately, removes pinning/scaling and holds the video poster. A manual resume can explicitly restore motion.
 
-Geometry is cached on resize. One passive scroll listener schedules transform writes through requestAnimationFrame; observers and listeners disconnect on navigation.
+Geometry is cached on resize. One passive scroll listener schedules transform writes through requestAnimationFrame; observers and listeners disconnect on navigation. Panels keep a stable translate3d compositor transform without changing will-change at scroll boundaries. The frame loop stops once the spring settles. Media state changes run outside that loop.
 
 ## Components
 

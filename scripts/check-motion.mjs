@@ -13,12 +13,12 @@ try{
   const page=await browser.newPage({viewport:{width,height:width===390?844:960},reducedMotion:'no-preference'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:3000');await page.waitForTimeout(3600);
   check(await page.locator('html').getAttribute('data-scroll-motion')==='enabled',`${width}: normal motion enabled`);
-  const height=await page.evaluate(()=>innerHeight);await page.evaluate(h=>scrollTo({top:h/2,behavior:'instant'}),height);await page.waitForTimeout(120);
+  const height=await page.evaluate(()=>innerHeight);await page.evaluate(h=>scrollTo({top:h/2,behavior:'instant'}),height);await page.waitForTimeout(1000);
   const first=await page.locator('.stack-scene>.panel').first().evaluate(e=>{const r=e.getBoundingClientRect();return {width:r.width,top:r.top,transform:getComputedStyle(e).transform};});
   check(Math.abs(first.width/(width-20)-(1-.35*(height/2-20)/height))<.003,`${width}: measured panel scale matches reference`);
   check(first.top>10&&first.top<100,`${width}: outgoing panel stays pinned and lifts`);
-  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(120);
-  check(await page.locator('.stack-scene>.panel').first().evaluate(e=>getComputedStyle(e).transform)==='none',`${width}: reverse scroll restores panel`);
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(1000);
+  check(await page.locator('.stack-scene>.panel').first().evaluate(e=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(e).transform).a-1)<.0005),`${width}: reverse scroll restores panel`);
   await page.getByRole('link',{name:'Discover more',exact:true}).click();await page.waitForTimeout(1300);
   check(await page.locator('#tile-wrapper-2').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<25),`${width}: scroll link targets scene`);
   await page.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));await page.waitForTimeout(200);

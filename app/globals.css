@@ -51,3 +51,6 @@ html[data-scroll-motion="enabled"] .work-intro{position:sticky;top:0}
 
 .panel-stack .display .line>span{animation:arrive 2.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--line)*.2s)}
 html[data-scroll-motion="disabled"] .panel-stack .display .line>span{animation:none;transform:none}
+
+/* Keep the animated panel raster stable across starts, stops and reversals. */
+html[data-scroll-motion="enabled"] .stack-scene:not(:last-child)>.panel{backface-visibility:hidden;transform:translate3d(0,0,0)}
