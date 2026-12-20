@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import {usePathname} from 'next/navigation';
 export default function MotionControl(){
- const [paused,setPaused]=useState(false);
+ const [paused,setPaused]=useState<boolean|null>(null);
  const path=usePathname();
  useEffect(()=>{
   const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,10 +11,7 @@ export default function MotionControl(){
   return ()=>preference.removeEventListener('change',sync);
  },[]);
  useEffect(()=>{
-  document.documentElement.dataset.motion=paused?'paused':'playing';
-  for(const video of document.querySelectorAll('video')){
-   if(paused)video.pause();else void video.play().catch(()=>{});
-  }
+  if(paused!==null)document.documentElement.dataset.motion=paused?'paused':'playing';
  },[paused,path]);
- return <button className="motion-toggle" type="button" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{paused?'Resume motion':'Pause motion'}</button>;
+ return <button className="motion-toggle" type="button" aria-pressed={paused??false} disabled={paused===null} onClick={()=>setPaused(value=>!value)}>{paused?'Resume motion':'Pause motion'}</button>;
 }

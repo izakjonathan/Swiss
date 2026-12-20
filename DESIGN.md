@@ -4,15 +4,21 @@ Source: https://swissminimal.framer.website/. The explicit goal is to preserve i
 
 ## Typography
 
-Self-hosted Switzer Regular, sourced from the reference. Desktop display headings use 17.695vw with -0.06em tracking and 0.8 line height; mobile uses 17.4vw. These unusually large values are deliberate reference measurements. Navigation and captions use 12px uppercase with 1.16 line height. Large story copy uses 19–36px.
+Self-hosted Switzer Regular, sourced from the reference. Display headings use clamp(60px, 17.5vw, 240px) with -0.06em tracking and 0.8 line height across desktop and mobile. These unusually large values are deliberate reference measurements. Navigation and captions use 12px uppercase with 1.16 line height. Large story copy uses 19–36px.
 
 ## Layout
 
-Black canvas, 10px desktop outer gutters and 40px corner radii. White viewport panels have 40px internal padding. Mobile: 6px gutters, 24px radii, 20px internal padding. Full-width one-pixel rules anchor navigation, captions and scroll affordances. White panels alternate with full-bleed photographic or video panels. No decorative shadows.
+Black canvas, 10px desktop outer gutters and 40px corner radii. White viewport panels have 40px internal padding. Mobile follows the measured 10px gutters, 40px radii and 26px internal horizontal padding. Full-width one-pixel rules anchor navigation, captions and scroll affordances. White panels alternate with full-bleed photographic or video panels. No decorative shadows.
 
 ## Motion
 
-Staggered line reveals on initial render, vertical sliding duplicate text on link hover, very small image zoom on work hover and two counter-moving footer marquees. Reduced-motion mode disables animation, smooth scrolling, and background video rendering while preserving the poster. A keyboard and touch operable footer control pauses video and marquees; focus also pauses marquees.
+Home uses a 100svh panel track with 20px gaps. Its first three scenes stick to the viewport while their panels scale from 1 to 0.65 and lift 0 to -100px as the following scene crosses one viewport. The last scene leaves normally. The Works intro pins at full scale behind the list; About and project intros use normal scrolling.
+
+Headlines reveal through line masks from translateY(300px), with 2.2-second deceleration and 0.2-second line stagger. Home panel titles complete their entrance together with the page, so they are readable during handoff. Other offscreen headings reveal once when entering. Header and scroll affordance enter after the first headline begins. Rolling small text links retain hover feedback.
+
+Contact typography moves in opposing horizontal directions according to scroll progress; it does not loop autonomously. The looped silent video pauses offscreen, when covered, in a hidden tab or when motion is paused. Reduced motion shows text immediately, removes pinning/scaling and holds the video poster. A manual resume can explicitly restore motion.
+
+Geometry is cached on resize. One passive scroll listener schedules transform writes through requestAnimationFrame; observers and listeners disconnect on navigation.
 
 ## Components
 

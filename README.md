@@ -24,7 +24,7 @@ The GitHub repository is `izakjonathan/Swiss`, connected to the Vercel project `
 
 ## Pages
 
-- `/` — landing page, video work panel, studio panel, template panel, animated footer
+- `/` — landing page, video work panel, studio panel, template panel, scroll-driven footer
 - `/works` — six projects
 - `/works/spotify`, `/works/patagonia`, `/works/oneill`, `/works/air-jordan`, `/works/breitling`, `/works/tokyo` — project pages
 - `/about` — studio page and contact links
@@ -37,7 +37,7 @@ The GitHub repository is `izakjonathan/Swiss`, connected to the Vercel project `
 - `app/page.tsx`: home page composition and headings
 - `public/media` and `public/fonts`: local assets
 
-All assets load from this project, with no Framer runtime or remote asset dependency. Native Next.js navigation, muted inline video, animated text links, entrance reveals, mobile layouts, keyboard focus and reduced-motion behavior are included.
+All assets load from this project, with no Framer runtime or remote asset dependency. Native Next.js navigation, muted inline video, stacked scroll panels, animated text links, masked entrance reveals, a pinned Works intro, scroll-driven contact typography, mobile layouts, keyboard focus and reduced-motion behavior are included.
 
 This is a demo reconstruction, retaining the reference branding and contact addresses. Replace these before using it as your own portfolio. Search indexing is disabled in `app/layout.tsx` for this demo. Asset origins are listed in `ASSETS.json`; the reference template and its media remain subject to their respective owners' licenses.
 
@@ -51,3 +51,7 @@ npm run build
 With the site running on port 3000 and Playwright's Chromium installed, run `node scripts/verify.mjs` for route, local-asset, keyboard, navigation, motion pause and responsive overflow checks. Captures are saved under `.impeccable/review`.
 
 To start a temporary production server and run all checks, use `node scripts/check-local.mjs` after building. Set `CHROMIUM_PATH` to an existing Chromium executable if needed.
+
+## Motion inspection
+
+Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-motion.mjs` after building for automated checks of scroll geometry, anchors, reverse scrolling, pause/resume, video state and reduced motion. `scripts/inspect-motion.mjs` captures timed entrance, scroll and hover filmstrips at desktop and mobile sizes; supply `MOTION_TARGET` to inspect another deployment. Captures are development evidence and are excluded from Git.

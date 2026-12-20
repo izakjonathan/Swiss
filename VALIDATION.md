@@ -14,4 +14,10 @@
 - Browser JavaScript errors: none
 - Independent rendered visual review: APPROVED after poster and motion control fixes
 
-The implementation recreates the supplied reference in native Next.js with local assets. It is not a Framer export. No public deployment has been created.
+The implementation recreates the supplied reference in native Next.js with local assets. It is not a Framer export. Production: https://swiss-five-pi.vercel.app. GitHub: https://github.com/izakjonathan/Swiss. Pushes to main deploy automatically.
+
+## Motion reference inspection
+
+Playwright captured the live source and production site at 1440 × 960 and 390 × 844, sampling load, hover and 15 scroll positions. This revealed missing home panel pinning, shrink/lift progression, Works intro pinning, slower masked headline timing and scroll-linked footer typography. The restoration was compared through normal and reduced-motion filmstrips. Source reload timing was captured separately without waiting for fonts so the initial reveal was observable. Automated motion checks: 34 assertions passed. Desktop Chromium and a mobile viewport emulate the layout and browser preference; these checks do not establish native iOS Safari frame pacing.
+
+Independent motion review: SHIP after correcting secondary heading timing. No remaining required fixes in the reviewed desktop/mobile normal and reduced-motion sequences.
