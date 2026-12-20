@@ -28,9 +28,9 @@ try{
   await flow.screenshot({path:out+'/landscape-reading.jpg',fullPage:true,type:'jpeg'});
   await flow.setViewportSize({width:390,height:844});await flow.waitForFunction(()=>document.documentElement.dataset.scrollMotion==='enabled');
   await flow.goto(target);await flow.waitForTimeout(3400);
-  for(const link of await flow.locator('.header nav a,.contact').all()){const box=await link.boundingBox();assert.ok(box.height>=24);}
+  assert.equal(await flow.locator('.header').evaluate(e=>e.offsetHeight),95);assert.equal(await flow.locator('.header nav a').count(),2);
   await flow.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Works',exact:true}).click();await flow.waitForURL('**/works');assert.equal(await flow.evaluate(()=>scrollY),0);
-  await flow.close();writeFileSync(out+'/reading-flow.json',JSON.stringify({landscape:'normal reading flow; all four case-study paragraphs reachable',portrait:'motion restored',navigation:'24px minimum targets; Works opens at top'},null,2));
+  await flow.close();writeFileSync(out+'/reading-flow.json',JSON.stringify({landscape:'normal reading flow; all four case-study paragraphs reachable',portrait:'motion restored',navigation:'Original 95px landing header; two reference links; Works opens at top'},null,2));
  }
  const failures=report.filter(r=>r.issues.length);console.log(JSON.stringify({phase,pages:report.length,failures},null,2));if(phase==='after'&&failures.length)process.exitCode=1;
 }finally{await browser?.close();server?.kill();}

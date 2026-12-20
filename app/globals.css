@@ -25,3 +25,11 @@ html[data-scroll-motion=disabled] .stack-scene{position:relative!important}html[
  html[data-scroll-motion=disabled] .fixed-story{height:640px}
  .contact-marquee{height:auto;min-height:100vh;padding-block:64px}
 }
+
+/* Landing header retains the original Swiss reference proportions. */
+.header-compact{height:95px}
+.header-compact .header-left{width:25%;gap:10px}
+.header-compact .brand,.header-compact nav{flex:1;min-width:95px;max-width:175px}
+.header-compact nav a{display:block;min-height:0}
+.header-compact .contact{display:block;min-height:0;padding:1px 13px}
+@media(max-width:360px){.header-compact .brand,.header-compact nav{min-width:74px}}

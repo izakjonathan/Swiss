@@ -31,3 +31,7 @@ The live baseline revealed clipped hero lines on shorter desktops and landscape 
 The 296-assertion portfolio suite, six continuity checks, 20 spring response checks and 18 rendered-story checks pass again. An additional normal-motion flow verifies that all four case-study paragraphs are reachable in landscape, fixed overviews use normal flow, portrait restores motion, navigation targets are at least 24px and Works opens at scroll zero.
 
 Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-refinement.mjs` after building. Set `REFINEMENT_PHASE=before` and `MOTION_TARGET` to capture a comparison baseline. Use `REFINEMENT_FLOWS_ONLY=1` to exercise orientation and navigation without recapturing the layout matrix.
+
+## Landing header restoration
+
+Compared the live Framer reference at 390 × 844: brand and navigation start at x=36 and x=141; Contact starts at y=52 with approximately 16px height; the divider sits at y=105. The restored landing header matches those positions and keeps the original two links and 95px header height. Production build passes. Targeted layout checks cover 320 × 568, 390 × 844, 430 × 932, 1440 × 768 and 1440 × 960; hero content fits, header columns do not overlap and inner-page headers remain 124px. Orientation/navigation flow checks pass with the restored compact header.

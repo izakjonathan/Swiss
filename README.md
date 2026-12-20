@@ -34,3 +34,5 @@ Historical reference capture scripts retain the original Framer demo routes and 
 ## Responsive refinement
 
 Hero titles fit the available height as well as width. Longer paragraphs use readable sentence case, with larger text and more line spacing. Navigation targets and footer spacing are expanded; short landscape screens use normal scrolling so every paragraph stays reachable. The Swiss spring responses, reveal curves, black browser edges and Ih icon are retained. Run `node scripts/check-refinement.mjs` for the five-size layout audit and landscape-to-portrait flow checks.
+
+The landing header uses the original compact Swiss reference style, with Works/About links and a slim Contact control. Services remains accessible from its home panel and the footer; the larger inner-page navigation targets are retained.

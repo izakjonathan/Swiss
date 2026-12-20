@@ -7,8 +7,8 @@ import titleMetrics from '@/lib/title-metrics.json';
 export function Roll({children,alternate=children}:{children:ReactNode;alternate?:ReactNode}){
  return <span className="roll"><span>{children}</span><span aria-hidden="true">{alternate}</span></span>;
 }
-export function Header(){
- return <header className="header"><div className="header-left"><Link className="brand" href="/" aria-label="Izak Hyllested home"><Roll>Izak<br/>Hyllested</Roll></Link><nav aria-label="Main navigation"><Link href="/works"><Roll>Works</Roll></Link><Link href="/about"><Roll>About</Roll></Link><Link href="/services"><Roll>Services</Roll></Link></nav></div><a className="contact" href={`mailto:${content.email}`}><Roll>Contact</Roll></a></header>;
+export function Header({compact=false}:{compact?:boolean}){
+ return <header className={`header${compact?' header-compact':''}`}><div className="header-left"><Link className="brand" href="/" aria-label="Izak Hyllested home"><Roll>Izak<br/>Hyllested</Roll></Link><nav aria-label="Main navigation"><Link href="/works"><Roll>Works</Roll></Link><Link href="/about"><Roll>About</Roll></Link>{!compact&&<Link href="/services"><Roll>Services</Roll></Link>}</nav></div><a className="contact" href={`mailto:${content.email}`}><Roll>Contact</Roll></a></header>;
 }
 export function Title({lines,as='h1',entrance=false}:{lines:string[];as?:'h1'|'h2';entrance?:boolean}){
  const Tag=as;
@@ -20,8 +20,8 @@ export function Title({lines,as='h1',entrance=false}:{lines:string[];as?:'h1'|'h
 export function Media({image,video,priority=false,parallax=false}:{image:{src:string;alt:string};video?:string;priority?:boolean;parallax?:boolean}){
  return <div className={`media${parallax?' parallax-media':''}`}><Image src={image.src} alt={image.alt} fill sizes="100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>{video&&<video autoPlay muted loop playsInline preload={priority?'auto':'metadata'} poster={image.src} aria-hidden="true"><source src={video} type="video/mp4"/></video>}</div>;
 }
-export function Hero({lines,scrollTo,label='Please scroll',alternate='Discover more',image,video}:{lines:string[];scrollTo:string;label?:string;alternate?:string;image?:{src:string;alt:string};video?:string}){
- return <section className={`panel hero${image?' hero-image':''}`}>{image&&<Media image={image} video={video} priority/>}<Header/><div className="hero-title"><Title lines={lines} entrance/></div><a className="scroll-link" href={`#${scrollTo}`}><span className="scroll-link-inner"><Roll alternate={alternate}>{label}</Roll></span></a></section>;
+export function Hero({lines,scrollTo,label='Please scroll',alternate='Discover more',image,video,compactHeader=false}:{lines:string[];scrollTo:string;label?:string;alternate?:string;image?:{src:string;alt:string};video?:string;compactHeader?:boolean}){
+ return <section className={`panel hero${image?' hero-image':''}`}>{image&&<Media image={image} video={video} priority/>}<Header compact={compactHeader}/><div className="hero-title"><Title lines={lines} entrance/></div><a className="scroll-link" href={`#${scrollTo}`}><span className="scroll-link-inner"><Roll alternate={alternate}>{label}</Roll></span></a></section>;
 }
 export function Tile({lines,href,label,video,poster,id,last=false}:{lines:string[];href:string;label:string;video?:string;poster?:string;id?:string;last?:boolean}){
  return <Link href={href} target={href.startsWith('http')?'_blank':undefined} rel={href.startsWith('http')?'noreferrer':undefined} id={id} className={`panel tile${poster?' tile-image':''}${video?' tile-video':''}${last?' template-tile':''}`}>

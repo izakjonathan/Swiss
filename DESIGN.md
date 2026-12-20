@@ -12,6 +12,10 @@ The spring responses and reveal curves are preserved. The motion controller addi
 
 Hero typography fits both the measured line width and the actual available container height, with 64px of breathing room. This prevents the four-line introduction from clipping at 1440 × 768 and similar laptop sizes. Shared heading labels include natural word spacing for assistive technology.
 
-Navigation links have 24px minimum targets and a 124px header; narrow headers size their columns to the text. The contact control is 28px high. Footer height accounts for the taller navigation targets. Previous/next project labels use quieter 11px metadata above 14px project names.
+Inner-page navigation links have 24px minimum targets and a 124px header; narrow headers size their columns to the text. The contact control is 28px high. Footer height accounts for the taller navigation targets. Previous/next project labels use quieter 11px metadata above 14px project names.
 
 Long editorial paragraphs use sentence case, 1.5 line height and limited measure. Short cards reduce padding instead of shrinking the copy to 11px. Landscape stages use a 640px natural reading height and motion resumes when returning to portrait.
+
+## Landing header restoration
+
+The landing page uses the original reference header: 95px height, 42px top padding, two stacked Works/About links, original 10px column gap and compact Contact pill. Personal branding and real destinations remain. Services is available through the home panel and footer. Only widths below 360px reduce the two header column minimums to prevent overlap. Inner-page headers and height-aware hero typography retain the refinement.
