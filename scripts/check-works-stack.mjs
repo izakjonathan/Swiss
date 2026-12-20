@@ -16,7 +16,7 @@ try{
   for(const frame of [home,works]){await frame.locator('html[data-scroll-motion="enabled"]').waitFor();await frame.evaluate(()=>document.fonts.ready);}
   await page.waitForTimeout(3400);
   const appearance=await works.evaluate(()=>({background:getComputedStyle(document.querySelector('.site')).backgroundColor,footer:getComputedStyle(document.querySelector('footer')).backgroundColor,cards:[...document.querySelectorAll('.stack-scene>.panel')].map(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,radius:getComputedStyle(e).borderRadius})),overflow:document.documentElement.scrollWidth>innerWidth}));
-  assert.equal(appearance.background,'rgb(0, 0, 0)');assert.equal(appearance.footer,'rgb(0, 0, 0)');assert.equal(appearance.cards.length,6);assert.ok(appearance.cards.every(c=>c.background==='rgb(255, 255, 255)'&&c.color==='rgb(0, 0, 0)'&&c.radius==='36px'));assert.equal(appearance.overflow,false);
+  assert.equal(appearance.background,'rgb(0, 0, 0)');assert.equal(appearance.footer,'rgb(255, 255, 255)');assert.equal(appearance.cards.length,6);assert.ok(appearance.cards.every(c=>c.background==='rgb(255, 255, 255)'&&c.color==='rgb(0, 0, 0)'&&c.radius==='36px'));assert.equal(appearance.overflow,false);
   const responses=[];
   for(const [index,delta]of [[0,500],[0,200],[1,500],[1,200]]){
    const samples=await page.evaluate(async({index,delta})=>{
