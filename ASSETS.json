@@ -168,5 +168,13 @@
     "file": "public/media/UC93bdMTz0Sf84ZtC2Anb22w0.jpg",
     "source": "https://framerusercontent.com/images/UC93bdMTz0Sf84ZtC2Anb22w0.jpg",
     "origin": "Supplied Swiss Minimal reference website; studio image"
+  },
+  {
+    "file": "app/apple-icon.png",
+    "origin": "Original Swiss Minimal Home Screen icon artwork generated for this project; black-and-white Swiss typography and horizontal rules, exported at the platform icon size."
+  },
+  {
+    "file": "app/icon.png",
+    "origin": "Original Swiss Minimal Home Screen icon artwork generated for this project; black-and-white Swiss typography and horizontal rules, exported at the platform icon size."
   }
 ]
