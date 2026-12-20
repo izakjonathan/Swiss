@@ -26,9 +26,8 @@ for(const width of [1440,390]){
  if((await page.locator(':focus').innerText()).toLowerCase()!=='skip to content')errors.push('Missing keyboard skip link');
  await page.getByRole('link',{name:'Please scroll',exact:true}).click();
  if(!page.url().endsWith('#tile-wrapper-2'))errors.push('Home scroll anchor failed');
- await page.getByRole('button',{name:'Resume motion'}).click();
- await page.getByRole('button',{name:'Pause motion'}).click();
- if(!await page.evaluate(()=>document.querySelector('video').paused))errors.push('Video pause control failed');
+ if(await page.getByRole('button',{name:/pause motion|resume motion/i}).count())errors.push('Motion toggle still present');
+ if(!await page.evaluate(()=>document.querySelector('video').paused))errors.push('Reduced-motion preference did not pause video');
  await page.close();
 }
 const page=await browser.newPage();const missing=await page.goto('http://127.0.0.1:3000/works/missing');if(missing.status()!==404)errors.push('Unknown project must return 404');

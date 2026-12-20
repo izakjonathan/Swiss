@@ -48,13 +48,13 @@ npm run typecheck
 npm run build
 ```
 
-With the site running on port 3000 and Playwright's Chromium installed, run `node scripts/verify.mjs` for route, local-asset, keyboard, navigation, motion pause and responsive overflow checks. Captures are saved under `.impeccable/review`.
+With the site running on port 3000 and Playwright's Chromium installed, run `node scripts/verify.mjs` for route, local-asset, keyboard, navigation, reduced motion and responsive overflow checks. Captures are saved under `.impeccable/review`.
 
 To start a temporary production server and run all checks, use `node scripts/check-local.mjs` after building. Set `CHROMIUM_PATH` to an existing Chromium executable if needed.
 
 ## Motion inspection
 
-Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-motion.mjs` after building for the 95-assertion parity suite covering all nine mobile routes, reference geometry, responsive layouts, anchors, pause/resume, video state and reduced motion. The same suite is available directly as `scripts/check-site-parity.mjs`. `scripts/inspect-motion.mjs` captures timed entrance, scroll and hover filmstrips at desktop and mobile sizes; supply `MOTION_TARGET` to inspect another deployment. Captures are development evidence and are excluded from Git.
+Run `CHROMIUM_PATH=/path/to/chromium node scripts/check-motion.mjs` after building for the 95-assertion parity suite covering all nine mobile routes, reference geometry, responsive layouts, anchors, system reduced-motion preference, video state and reduced motion. The same suite is available directly as `scripts/check-site-parity.mjs`. `scripts/inspect-motion.mjs` captures timed entrance, scroll and hover filmstrips at desktop and mobile sizes; supply `MOTION_TARGET` to inspect another deployment. Captures are development evidence and are excluded from Git.
 
 For continuous motion comparison, run `CHROMIUM_PATH=/path/to/chromium node scripts/audit-scroll-continuous.mjs`. It replays the same native wheel gestures with stops and reversal against the reference and production, records compositor frames and per-frame scale, and encodes timestamped playback. `MOTION_TARGET`, `MOTION_NAME`, `MOTION_DEVICE` and `MOTION_AUDIT_DIR` select a candidate URL and separate evidence folders. Phone is viewport emulation. Capture overhead means these recordings are a movement comparison, not a physical-device FPS benchmark. Run `node scripts/test-scroll-response.mjs` on Node.js 24 to check response continuity and refresh-rate independence.
 

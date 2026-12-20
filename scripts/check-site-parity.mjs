@@ -40,9 +40,10 @@ try{
  check(await page.evaluate(()=>scrollY)===0,'Works link opens new page at top');
  const anchor=await page.locator('.scroll-link').boundingBox();await page.touchscreen.tap(anchor.x+anchor.width/2,anchor.y+anchor.height/2);await page.waitForTimeout(1000);
  check(await page.evaluate(()=>scrollY)===864,'Works anchor matches source endpoint');
- await page.getByRole('button',{name:'Pause motion'}).click();await page.waitForTimeout(120);
- check(await page.locator('html').getAttribute('data-scroll-motion')==='disabled','Manual pause disables motion');
- check(await page.locator('video').first().evaluate(e=>e.paused),'Manual pause stops video');
+ check(await page.getByRole('button',{name:/pause motion|resume motion/i}).count()===0,'No motion toggle rendered');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(120);
+ check(await page.locator('html').getAttribute('data-scroll-motion')==='disabled','System reduced-motion preference disables motion');
+ check(await page.locator('video').first().evaluate(e=>e.paused),'System reduced-motion preference stops video');
  check(errors.length===0,'No browser errors',errors);await page.close();
  for(const width of [320,430,1440]){
   const p=await browser.newPage({viewport:{width,height:width===320?740:width===430?932:960},isMobile:width<700,hasTouch:width<700,ignoreHTTPSErrors:process.env.AUDIT_IGNORE_HTTPS_ERRORS==='1'});

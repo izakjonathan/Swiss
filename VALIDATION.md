@@ -70,3 +70,7 @@ The WebKit pass uses iPhone viewport/touch emulation, scripted scroll positions 
 The user reported that the browser area still became white at document bottom after the root/body and theme-color change. Safari can derive its toolbar extension from fixed/sticky edge elements rather than the theme-color hint (WebKit issue 301756: https://bugs.webkit.org/show_bug.cgi?id=301756). The follow-up adds real opaque black elements at both viewport edges, enables `viewport-fit=cover`, makes the floating motion control black with white text, and accounts for the bottom safe-area inset in footer spacing and control positioning.
 
 `CHROMIUM_PATH=/path/to/chromium node scripts/check-browser-edges.mjs` checks full-viewport edge pixels at the top, 500px down, document bottom and back at the top on all nine routes. Run with `BROWSER_ENGINE=webkit` for WebKit. It also checks the black theme metadata and viewport-fit setting. Captures are saved under the ignored `.impeccable/review/browser-edges-*` directories. These are rendered-content checks; they do not capture the native Safari toolbar or prove physical-device tint behavior.
+
+## Motion toggle removal
+
+Removed the shared Pause/Resume motion control, its client component and unused styles at the user's request. Motion continues to follow the operating-system reduced-motion preference through the existing scroll controller. Browser suites now check that the toggle is absent and that changing the system preference disables animation and video. The black Safari viewport-edge layers remain in place.
