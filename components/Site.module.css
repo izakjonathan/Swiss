@@ -1,0 +1,8 @@
+/* One title size, with the text aligned independently within each reveal mask. */
+.landingTitle :global(.line)>span{text-align:start}
+.landingTitle :global(.line:nth-child(2))>span{display:flex;justify-content:space-between;gap:.2em}
+.landingTitle :global(.line:nth-child(n+3))>span{text-align:end}
+
+/* Equal footer type sizes. The first phrase bleeds in both saved case settings. */
+.footerMarquee{--contact-display:max(var(--display),16vw)}
+:global(html[data-text-case=title]) .footerMarquee{--contact-display:max(var(--display),18.3vw)}

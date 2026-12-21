@@ -64,3 +64,11 @@ Bricolage Grotesque is loaded at weight 400 through `next/font/google` and serve
 `node scripts/check-typography.mjs` verifies the two-choice controls, shared persistence before JavaScript, palette preservation, invalid-font rejection and title fit across all nine routes at four widths in all four typography combinations. `node scripts/check-installed-prompt.mjs` checks 48 painted prompt states across three simulated installed-iPhone sizes. `BROWSER_ENGINE=webkit` selects WebKit. These are engine/viewport simulations, not a physical installed-iPhone test.
 
 `node scripts/compare-installed-reference.mjs` records the live reference and updated installed viewport side by side, including two full prompt cycles, scroll gestures and a reversal. The loop retains three-second swaps and 0.6-second travel; its easing is fitted to the reference's measured spring-like start and settling. Card spring and shrink calculations are unchanged. Generated captures stay outside source control.
+
+## Landing composition and footer bleed
+
+The landing title reads Graphic / Design & / Creative / Development. Graphic and Design align left; the ampersand, Creative and Development align right. Only Home uses this composition. Each line retains the existing reveal mask, responsive font fitting, global font family and casing controls.
+
+Footer contact phrases share one type size. Work with me intentionally extends beyond both screen edges, clipped inside its row; Let’s talk uses the same size. A responsive minimum maintains the bleed with either saved case setting, including wide desktops, without creating document overflow. About's separate contact list retains its existing sizing. Card geometry, scroll springs and prompt timing are unchanged.
+
+After building, run `CHROMIUM_PATH=/path/to/chromium node scripts/check-landing-footer.mjs`. It checks alignment, title fit, equal footer sizes and two-sided bleed across six viewport sizes and all four font/case combinations, plus the eight other content routes. Set `BROWSER_ENGINE=webkit` to repeat in WebKit. Existing portfolio and installed-prompt checks cover navigation, motion continuity and simulated Home Screen visibility.
