@@ -3,6 +3,9 @@
 .landingTitle :global(.line:nth-child(2))>span{display:flex;justify-content:space-between;gap:.2em}
 .landingTitle :global(.line:nth-child(n+3))>span{text-align:end}
 
-/* Equal footer type sizes. The first phrase bleeds in both saved case settings. */
-.footerMarquee{--contact-display:max(var(--display),16vw)}
-:global(html[data-text-case=title]) .footerMarquee{--contact-display:max(var(--display),18.3vw)}
+/* Equal type sizes; keep the first phrase only slightly wider than the viewport.
+   Advance widths follow the site's measured font metrics and -.06em tracking. */
+.footerMarquee{--contact-measure:6.68;--contact-display:calc(104vw / var(--contact-measure))}
+:global(html[data-font-family=switzer]) .footerMarquee{--contact-measure:6.783}
+:global(html[data-text-case=title]) .footerMarquee{--contact-measure:5.89}
+:global(html[data-font-family=switzer][data-text-case=title]) .footerMarquee{--contact-measure:5.786}
